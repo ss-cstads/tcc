@@ -1,0 +1,84 @@
+CHECKLIST DE ACESSIBILIDADE DO TCC E DO MEMORIAL
+Para o(a) orientador(a), antes do depósito, e para a banca, na avaliação
+
+O trabalho deve poder ser lido por pessoas com deficiência, inclusive por
+quem usa leitor de tela (Lei nº 13.146/2015 – Lei Brasileira de Inclusão;
+Política de Inclusão e Acessibilidade do IFSul). A conferência leva poucos
+minutos e não exige conhecimento técnico. As orientações ao estudante estão
+em como_tornar_o_tcc_acessivel.txt.
+
+
+1. CONFERÊNCIA RÁPIDA (5 minutos, em qualquer leitor de PDF)
+
+[ ] PDF marcado: Arquivo > Propriedades do documento. Deve constar
+    "PDF marcado: Sim" (Tagged PDF: Yes). Nos modelos LaTeX isso é
+    automático; se constar "Não", o estudante removeu a linha
+    \DocumentMetadata ou, no Word, não marcou "Marcas de estrutura do
+    documento para acessibilidade" ao gerar o PDF.
+[ ] Título do documento: a barra de título do leitor mostra o título do
+    trabalho, e não o nome do arquivo.
+[ ] Texto selecionável: é possível selecionar e copiar o texto, inclusive
+    tabelas, quadros, fórmulas e trechos de código. Se algo não puder ser
+    selecionado, foi inserido como imagem.
+[ ] Marcadores: o painel de marcadores (bookmarks) mostra os capítulos e as
+    seções, como no sumário.
+[ ] Links: os endereços e as remissões ("Figura 1", "Quadro 2") funcionam e
+    os links têm texto descritivo (não "clique aqui").
+
+
+2. FIGURAS
+
+[ ] Toda figura tem texto alternativo. No LaTeX, procure a chave alt= em
+    cada \includegraphics; a compilação mostra o aviso "FIGURA SEM TEXTO
+    ALTERNATIVO" quando falta. No Word: botão direito na imagem > Exibir
+    Texto Alt. No Acrobat: Ferramentas > Acessibilidade > Ordem de leitura.
+[ ] O texto alternativo DESCREVE o conteúdo e o sentido da figura no texto
+    (ex.: "Gráfico de barras: o tempo de resposta caiu de 800 ms para
+    120 ms após a otimização"). Não pode ser só o título da legenda, o nome
+    do arquivo ou "imagem".
+[ ] Gráficos: a informação principal também está no texto ou em uma tabela.
+[ ] A informação não depende só de cor (legendas, padrões ou rótulos nos
+    gráficos) e há bom contraste.
+[ ] Nenhum código, tabela, quadro, fórmula ou texto foi inserido como
+    imagem (captura de tela).
+
+
+3. TABELAS, QUADROS, FÓRMULAS E CÓDIGO
+
+[ ] Tabelas e quadros têm linha de cabeçalho com o nome de cada coluna,
+    sem mesclagem de células apenas para efeito visual e sem células
+    vazias sem motivo.
+[ ] Fórmulas digitadas com os recursos matemáticos (LaTeX: equation ou
+    $...$; Word: Inserir > Equação), com as variáveis explicadas no texto.
+[ ] Código em texto: no LaTeX, ambiente Verbatim (pacote fancyvrb). Os
+    pacotes listings e minted não devem ser usados: quebram a marcação do
+    PDF acessível.
+
+
+4. ESTRUTURA E IDIOMA
+
+[ ] Títulos feitos com os comandos/estilos do modelo (\chapter, \section;
+    Título 1, 2, 3 no Word), e não com texto em negrito.
+[ ] Legendas com \caption (LaTeX) ou Referências > Inserir Legenda (Word).
+[ ] O Abstract está em inglês e os trechos longos em outro idioma usam
+    \begin{otherlanguage}{english} (LaTeX).
+
+
+5. VERIFICAÇÃO AUTOMÁTICA (opcional, recomendada em caso de dúvida)
+
+  - PAC – PDF Accessibility Checker (gratuito, Windows): abra o PDF e veja
+    o relatório; "PDF/UA" e "WCAG" sem erros.
+  - veraPDF (gratuito, https://verapdf.org): perfil PDF/UA-2.
+  - Adobe Acrobat: Ferramentas > Acessibilidade > Verificação completa.
+
+  Os validadores conferem a estrutura do PDF, não a qualidade das
+  descrições: o item 2 continua sendo conferido por uma pessoa.
+
+
+ENCAMINHAMENTO
+
+Se algum item não for atendido, o(a) orientador(a) solicita a correção
+antes do depósito; a banca pode registrá-la entre as correções da versão
+final. Nos modelos do Curso, a estrutura acessível (marcação, idioma,
+título, cabeçalhos de tabela) já vem pronta: o que depende do estudante é
+principalmente o item 2 e não remover a linha \DocumentMetadata.

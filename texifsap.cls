@@ -1059,6 +1059,10 @@ Versão: \currversion^^J
 %   \linhasdecabecalho{1,2}  -> as duas primeiras linhas são cabeçalho
 %   \linhasdecabecalho{}     -> tabela sem linha de cabeçalho
 % Sem \DocumentMetadata o comando não faz nada.
+% (indicador usado no bloco do PDF marcado; definido aqui, fora do \if,
+% para que o \fi interno não feche o bloco quando a marcação está desligada)
+\newif\ifei@aftercap
+
 \newcommand\linhasdecabecalho[1]{%
   \ifei@tagheads\tagpdfsetup{table/header-rows={#1}}\fi}
 
@@ -1097,7 +1101,6 @@ Versão: \currversion^^J
   \ExplSyntaxOff
   % --- Verbatim (fancyvrb) logo após a legenda: mesmo espaço do PDF comum
   % (o \addvspace do Verbatim absorveria o espaço final da legenda)
-  \newif\ifei@aftercap
   \AddToHook{env/Verbatim/before}
     {\ifei@aftercap\ifvmode\vskip\p@\nobreak\fi\global\ei@aftercapfalse\fi}
   \AddToHook{env/quadro/end}{\global\ei@aftercapfalse}

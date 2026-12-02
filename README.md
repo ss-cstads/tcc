@@ -59,7 +59,25 @@ O TCC e o memorial devem ser **documentos acessíveis**, que possam ser lidos po
 
 **Validação:** os PDFs de exemplo do TCC e do memorial passam, sem nenhuma falha, na validação **PDF/UA-2** do [veraPDF](https://verapdf.org) (validador de referência da PDF Association) e têm o mesmo layout da versão sem marcação. Para validar o seu PDF, use `make validar` (veraPDF instalado ou Docker), o PAC (*PDF Accessibility Checker*) ou o Adobe Acrobat. Os validadores conferem a estrutura; a qualidade dos textos alternativos depende do autor.
 
-O passo a passo e um checklist estão em `instruções/como_tornar_o_tcc_acessivel.txt`.
+O passo a passo e um checklist estão em `instruções/como_tornar_o_tcc_acessivel.txt`; orientadores e bancas têm um checklist próprio em `instruções/checklist_acessibilidade_orientador_banca.txt`.
+
+### Declaração de acessibilidade
+
+**Padrões adotados:** PDF/UA-2 (ISO 14289-2:2024) para o PDF gerado pelos modelos LaTeX e, como referência para o conteúdo, os critérios da WCAG 2.2 aplicáveis a documentos (texto alternativo, estrutura, idioma, contraste, links).
+
+**Situação (dezembro de 2026):** os PDFs de exemplo do TCC e do memorial, compilados no sistema LaTeX do Curso, **estão em conformidade com o PDF/UA-2**, verificada com o veraPDF 1.30.4 (0 falhas), e passam nos testes automáticos mantidos pelo Curso, que conferem também as normas ABNT (NBR 14724, 6023, 6024, 6027, 6028 e 10520).
+
+**O que os modelos garantem:** PDF marcado com a mesma formatação ABNT do PDF comum; títulos e hierarquia de seções; legendas ligadas às figuras, quadros e tabelas; primeira linha de tabelas e quadros como cabeçalho; linhas das tabelas e travessões das legendas ignorados pelo leitor de tela; idioma do documento (pt-BR) e do Abstract (en-US); título, autoria e palavras-chave nas propriedades do PDF; fórmulas marcadas como fórmula; código marcado como código; aviso na compilação para figura sem texto alternativo.
+
+**O que depende do autor:** a qualidade dos textos alternativos e das descrições de figuras e gráficos; não inserir texto, tabela, fórmula ou código como imagem; informação que não dependa só de cor; links descritivos; manter a linha `\DocumentMetadata`; no Word, gerar o PDF com as marcas de acessibilidade.
+
+**Limitações conhecidas:**
+- os pacotes `listings` e `minted` ainda não são compatíveis com o PDF marcado (use `Verbatim`, do `fancyvrb`);
+- no pdfLaTeX, as fórmulas levam o código LaTeX como descrição, e não MathML;
+- figuras em PDF feitas em outros programas precisam ter os textos convertidos em curvas para não reprovar na validação;
+- o modelo Word ainda não foi validado com o Verificador de Acessibilidade do Word nem com o PAC.
+
+**Contato:** problemas de acessibilidade nos modelos podem ser relatados nas *issues* deste repositório.
 
 ---
 
@@ -87,6 +105,9 @@ Documentos explicativos com orientações sobre funcionalidades específicas e f
 
 - **`como_tornar_o_tcc_acessivel.txt`**  
   Como tornar o TCC e o memorial acessíveis (texto alternativo, tabelas, metadados), com checklist.
+
+- **`checklist_acessibilidade_orientador_banca.txt`**  
+  Conferência rápida da acessibilidade do trabalho, para orientadores e bancas.
 
 - **`como_declarar_uso_de_ia.txt`**  
   Modelo de declaração do uso de ferramentas de inteligência artificial.
