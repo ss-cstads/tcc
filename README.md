@@ -45,6 +45,21 @@ As orientações do que um bom memorial deve conter estão nos comentários do m
 
 ---
 
+## ♿ Acessibilidade do documento
+
+O TCC e o memorial devem ser **documentos acessíveis**, que possam ser lidos por pessoas com deficiência, inclusive por quem usa leitores de tela (Lei nº 13.146/2015 – Lei Brasileira de Inclusão; Política de Inclusão e Acessibilidade do IFSul). Os modelos já trazem exemplos e orientações:
+
+- **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `exemplo-tcc.tex`); no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
+- **Texto é texto**: nada de código, tabelas, quadros, fórmulas ou textos inseridos como imagem.
+- **Tabelas e quadros com linha de cabeçalho**, sem mesclagens desnecessárias.
+- **Informação que não depende só de cor**, bom contraste e **links descritivos**.
+- **Títulos, legendas, idioma e metadados**: use os títulos e as legendas do modelo. No LaTeX, a classe preenche automaticamente o título, a autoria e o idioma do PDF; no Word, preencha o título em *Arquivo > Informações > Propriedades* e gere o PDF com *Marcas de estrutura do documento para acessibilidade*.
+- **PDF acessível (marcado)**: os modelos LaTeX começam com a linha `\DocumentMetadata{...}`, que gera um PDF marcado (PDF/UA-2), legível por leitores de tela, com a mesma formatação do PDF comum. Não remova essa linha. O sistema LaTeX do Curso já tem suporte; no seu computador, é preciso um LaTeX atualizado (veja `instruções/como_compilar_latex_localmente.txt`).
+
+O passo a passo e um checklist estão em `instruções/como_tornar_o_tcc_acessivel.txt`.
+
+---
+
 ## 🛠️ Arquivos auxiliares e tutoriais
 
 Documentos explicativos com orientações sobre funcionalidades específicas e formatações recorrentes em trabalhos acadêmicos.
@@ -66,6 +81,9 @@ Documentos explicativos com orientações sobre funcionalidades específicas e f
 
 - **`como_solicitar_aproveitamento_do_tcc.txt`**  
   Requisitos, documentos e etapas da solicitação de aproveitamento do TCC.
+
+- **`como_tornar_o_tcc_acessivel.txt`**  
+  Como tornar o TCC e o memorial acessíveis (texto alternativo, tabelas, metadados), com checklist.
 
 - **`como_declarar_uso_de_ia.txt`**  
   Modelo de declaração do uso de ferramentas de inteligência artificial.

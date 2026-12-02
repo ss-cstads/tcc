@@ -110,13 +110,29 @@ Versão: \currversion^^J
 \RequirePackage{indentfirst}
 \RequirePackage{natbib}
 \RequirePackage{chngcntr}
-\RequirePackage{titlesec}
+% PDF marcado (acessível): com \DocumentMetadata{...,tagging=on}, o LaTeX
+% (latex-lab) reimplementa títulos e legendas com "templates". O indicador
+% abaixo liga, só nesse caso, a adaptação feita no fim desta classe; sem
+% \DocumentMetadata, nada muda.
+\newif\ifei@tagheads
+\ifdefined\IfInstanceExistsTF
+  \IfInstanceExistsTF{heading}{chapter}{\ei@tagheadstrue}{}
+\fi
+% o titlesec (usado só no título de apêndices e anexos) é incompatível com
+% os títulos marcados; nesse caso, o formato é feito pelos templates
+\ifei@tagheads\else\RequirePackage{titlesec}\fi
+% \caption do latex-lab (cria a estrutura da legenda), antes que o pacote
+% caption o substitua
+\let\ei@labcaption\caption
 \RequirePackage{xcolor}
 \RequirePackage{setspace}
 \RequirePackage{geometry}
 \RequirePackage{hyperref}
 \RequirePackage{changepage}
 \RequirePackage{etoolbox}
+% array: fios verticais de tabelas e quadros com a mesma largura no PDF
+% comum e no PDF marcado (a marcação de tabelas usa o array)
+\RequirePackage{array}
 \RequirePackage{pdfpages}
 \RequirePackage[T1]{fontenc}
 % NBR 14724: citacoes longas, notas, paginacao, legendas e fontes das
@@ -138,6 +154,13 @@ Versão: \currversion^^J
 
 % textos em preto: links sem cor nem caixa; acentos nos marcadores do PDF
 \hypersetup{hidelinks,unicode=true,linktoc=all}
+% Acessibilidade do PDF: idioma do documento (usado por leitores de tela) e
+% exibição do título do trabalho, e não do nome do arquivo, na janela do
+% leitor de PDF. Título, autoria e palavras-chave são preenchidos
+% automaticamente em \maketitle (ver \ei@pdfinfo).
+\hypersetup{pdflang=pt-BR,pdfdisplaydoctitle=true}
+% quebras de linha (\\) de títulos viram espaço nos metadados do PDF
+\pdfstringdefDisableCommands{\def\\{ }\let\MakeUppercase\@firstofone}
 
 %==============================================================================
 % Ambiente flutuante para quadros, nos mesmos moldes das tabelas, com
@@ -267,6 +290,7 @@ Versão: \currversion^^J
 \def\ei@date{\@publyear}
 
 \if@english%
+\hypersetup{pdflang=en-US}%
 \selectlanguage{english}%
 \AtBeginDocument{\selectlanguage{english}}%
 % folha de rosto e folha de aprovacao em ingles
@@ -417,7 +441,20 @@ Versão: \currversion^^J
 % NBR 14724: a capa nao e' contada; a folha de rosto e' a folha 1.
 % A capa recebe o rotulo ``capa'' para que o hyperref nao gere ancoras de
 % pagina duplicadas.
+% Metadados de acessibilidade do PDF a partir dos dados do trabalho
+% \tituloPDF{...}: título para os metadados do PDF, quando \title tiver
+% comandos de formatação (como \\[.5cm]); sem ele, usa-se o \title
+\newcommand{\tituloPDF}[1]{\gdef\ei@pdftitle{#1}}
+\newcommand{\ei@pdfinfo}{%
+  \@ifundefined{ei@pdftitle}{\hypersetup{pdftitle={\@title}}}{\hypersetup{pdftitle={\ei@pdftitle}}}%
+  \hypersetup{
+    pdfauthor={\@authora\@ifundefined{@authorb}{}{; \@authorb}%
+      \@ifundefined{@authorc}{}{; \@authorc}\@ifundefined{@authord}{}{; \@authord}},
+    pdfsubject={\@ifundefined{@documento}{}{\@documento}},
+    pdfkeywords={\@abstractkw}}%
+}
 \renewcommand{\maketitle}{%
+  \ei@pdfinfo
   \@ifundefined{@capa}{}{%
     \begingroup
     \def\thepage{capa}%
@@ -434,7 +471,6 @@ Versão: \currversion^^J
 
 \newcommand{\thecoverpage}{%
   \onehalfspacing%
-  \noindent%
       \centering%
       \vskip 1cm%
       \MakeUppercase{\@universidade}\\%
@@ -448,13 +484,11 @@ Versão: \currversion^^J
       %\textbf{\@documento\\}%
       \vskip 1cm%
   \vskip 3cm%
-  \noindent%
       \centering%
       \vskip .5cm%
       \MakeUppercase{\textbf{\@title}}%
       \vskip .5cm%
   \vskip 3cm%
-  \noindent%
       \centering%
       \vskip .5cm%
       \@authora\\
@@ -463,13 +497,22 @@ Versão: \currversion^^J
       \@ifundefined{@authord}{}{\@authord\\}%
       \vskip .5cm%
   \vfill%
-  \noindent%
       \centering%
       \vskip .1cm%
       \@city\\\ei@date%
       \vskip .1cm%
 }
 
+% Bloco da natureza do trabalho: recuo de 7 cm da margem esquerda,
+% justificado (folha de rosto e folha de aprovação). Feito com \leftskip,
+% e não com uma lista (adjustwidth), para ter o mesmo resultado no PDF
+% comum e no PDF marcado.
+% (\addvspace{\partopsep}: o mesmo espaço que a lista do adjustwidth
+% acrescentava antes e depois do bloco)
+\newenvironment{ei@natureza}{%
+  \par\addvspace{\partopsep}\ifei@tagheads\justifying\fi
+  \leftskip=7cm\rightskip=\z@\parindent=\z@\parfillskip=\z@\@plus1fil\relax
+  \let\\\@normalcr}{\par\addvspace{\partopsep}}
 \newcommand{\thetitlepage}{%
   \noindent%
     \centering%
@@ -483,7 +526,7 @@ Versão: \currversion^^J
         \singlespacing%
   % \sloppy: a caixa tem so' 9 cm; sem ele, palavras longas como
   % "Desenvolvimento" podem passar da margem direita
-  \begin{adjustwidth}{7cm}{0cm}
+  \begin{ei@natureza}
         \sloppy\@descricaodocumento\par
   % orientador e coorientador, quando houver (o memorial nao tem)
   \@ifundefined{@advisora}{}{%
@@ -491,7 +534,7 @@ Versão: \currversion^^J
         \advisorname: \@advisora\\
         \@ifundefined{@coadvisora}{}{\coadvisorname: \@coadvisora\\}%
   }%
-  \end{adjustwidth}
+  \end{ei@natureza}
   \vfill%
        \centering%
       \vskip .1cm%
@@ -653,6 +696,7 @@ Versão: \currversion^^J
 % o contador ei@apxset garante ancoras unicas no hyperref (sem ele, o
 % Apendice A, o Anexo A e o Capitulo 1 geram a mesma ancora chapter.1)
 \newcounter{ei@apxset}
+\let\ei@appendixhook\relax
 \renewcommand{\appendix}[1][\appendixname]{%
   \setcounter{chapter}{0}%
   \renewcommand{\thechapter}{\Alph{chapter}}%
@@ -666,6 +710,7 @@ Versão: \currversion^^J
     \protect \settowidth{\ei@chapnumindent}{{\sffamily\textbf{\@chapapp}}}%
     \addtolength{\ei@chapnumindent}{1.8em}%
   }%
+  \ei@appendixhook
 }
 
 
@@ -727,6 +772,9 @@ Versão: \currversion^^J
   \endgroup%
 }
 
+% guarda o \@caption da classe (o pacote caption o substitui no início do
+% documento; no PDF marcado, a classe o restaura)
+\let\ei@classcaption\@caption
 \renewcommand*{\l@figure}{\@dottedtocline{1}{0em}{5.5em}}
 \let\l@table\l@figure
 \let\l@quadro\l@figure
@@ -779,6 +827,10 @@ Versão: \currversion^^J
 % lista de referencias correspondente e' emitida ao final do proprio ambiente,
 % sem essas obras irem para a lista de Referencias principal.
 %==============================================================================
+% no PDF marcado, os rótulos dos itens vão para o .aux principal: o
+% bibunits os desviaria para um arquivo já fechado, perdendo os registros
+% da marcação
+\ifei@tagheads\PassOptionsToPackage{labelstoglobalaux}{bibunits}\fi
 \RequirePackage{bibunits}
 
 % guarda o estilo e o arquivo .bib usados no documento para que os
@@ -823,14 +875,18 @@ Versão: \currversion^^J
 \newcommand{\apendices}{
   \clearpage
   \appendix
+  \ifei@tagheads\else
   \titleformat{\chapter}{\centering\normalfont}{\chaptertitlename\ \thechapter\ --\ }{0em}{}
+  \fi
 }
 
 %anexos
 \newcommand{\anexos}{
   \clearpage
   \annex
+  \ifei@tagheads\else
   \titleformat{\chapter}{\centering\normalfont}{\chaptertitlename\ \thechapter\ --\ }{0em}{}
+  \fi
 }
 
 %ficha catalográfica
@@ -942,12 +998,12 @@ Versão: \currversion^^J
 		\vskip 2cm
 		\noindent\textbf{\@title}\\
 		\vskip 2cm
-		\begin{adjustwidth}{7cm}{0cm}
+		\begin{ei@natureza}
         \singlespacing\sloppy
 		\begin{hyphenrules}{nohyphenation}
 			\@descricaoaprovacao
 		\end{hyphenrules}
-			\end{adjustwidth}
+			\end{ei@natureza}
 	
 	\vskip 2cm
 	\noindent\textbf{Aprovada em: }{#1}\\
@@ -997,3 +1053,154 @@ Versão: \currversion^^J
 \clubpenalty=10000
 \@clubpenalty=10000
 \widowpenalty=10000
+
+%==============================================================================
+% PDF marcado (acessível) -- ativo só com \DocumentMetadata{...,tagging=on}
+% Reproduz, com os templates do LaTeX (latex-lab), a mesma formatação ABNT
+% dos títulos, legendas, quadros e apêndices definida acima, para que o
+% PDF marcado tenha o mesmo layout do PDF comum.
+%==============================================================================
+\ifei@tagheads
+  % --- quadro: tipo de float conhecido pela marcação (legenda e rótulo)
+  \tagpdfsetup{float/new=quadro}
+  % --- títulos de capítulo
+  % (title-format: título longo continua na margem, sem recuo sob o número)
+  \DeclareInstance{headformat}{ifsap-chapter}{hang}
+    {heading-indent=0pt, number-title-sep=1em, title-format={\hangindent\z@#1}}
+  % capítulo numerado: "1 Introdução", 16 pt, negrito, à esquerda, no topo
+  % da página; liga a numeração das páginas (estilo texufpel)
+  \DeclareInstance{heading}{ifsap-chapter}{display}
+    {
+      , name = chapter
+      , level = 0
+      , placement = top
+      , start-code = {\clearpage\onehalfspacing
+          \pagestyle{texufpel}\let\ps@plain\ps@texufpel
+          \thispagestyle{plain}\global\@topnum\z@}
+      , after-penalty-vspace = 0pt
+      , after-vspace = 21pt
+      , para-indent = true
+      , heading-decls = {\raggedright\parindent\z@\reset@font\ei@chapterfont\sffamily\bfseries}
+      , number-format = \thechapter
+      , headformat-instance = ifsap-chapter
+      , mark-cmd = \chaptermark{#1}
+      , contents-extra = {\addtocontents{lof}{\protect\addvspace{10\p@}}%
+                          \addtocontents{lot}{\protect\addvspace{10\p@}}}
+    }
+  % capítulo sem número (\chapter*): centralizado, 16 pt, negrito
+  \DeclareInstance{heading}{ifsap-schapter}{display}
+    {
+      , name = chapter
+      , level = 0
+      , placement = top
+      , start-code = {\clearpage\thispagestyle{plain}\global\@topnum\z@}
+      , after-penalty-vspace = 0pt
+      , after-vspace = 21pt
+      , para-indent = true
+      , heading-decls = {\centering\parindent\z@\reset@font\ei@chapterfont\sffamily\bfseries}
+      , headformat-instance = ifsap-chapter
+      , mark-cmd = \chaptermark{#1}
+      , contents-extra = {\addtocontents{lof}{\protect\addvspace{10\p@}}%
+                          \addtocontents{lot}{\protect\addvspace{10\p@}}}
+    }
+  % apêndice/anexo: "APÊNDICE A – Título", centralizado, tamanho 12, normal
+  \DeclareInstance{headformat}{ifsap-apx}{hang}
+    {heading-indent=0pt, prefix-number-sep=\WordSpaceAmount{1},
+     number-title-sep=\WordSpaceAmount{1}, title-format={\hangindent\z@#1}}
+  \DeclareInstance{heading}{ifsap-apx}{display}
+    {
+      , name = chapter
+      , level = 0
+      , placement = top
+      , start-code = {\clearpage\onehalfspacing
+          \pagestyle{texufpel}\let\ps@plain\ps@texufpel
+          \thispagestyle{plain}\global\@topnum\z@}
+      , after-penalty-vspace = 50pt
+      , after-vspace = 40pt
+      , para-indent = true
+      , heading-decls = {\centering\parindent\z@\reset@font\normalsize}
+      , prefix = \@chapapp
+      , number-format = {\thechapter\ --}
+      , headformat-instance = ifsap-apx
+      , mark-cmd = \chaptermark{#1}
+      , contents-extra = {\addtocontents{lof}{\protect\addvspace{10\p@}}%
+                          \addtocontents{lot}{\protect\addvspace{10\p@}}}
+    }
+  \def\ei@chapinstance{ifsap-chapter}
+  % \chapter*: depois do Sumário, entra no sumário (sem número)
+  \DeclareDocumentCommand\chapter{s ={shorttitle}o m}{%
+    \IfBooleanTF{#1}
+      {\if@aftertoc
+         \ParseLaTeXeHeading{ifsap-schapter}{#1}{toc={#3},bookmark={#3}}{#3}%
+       \else
+         \ParseLaTeXeHeading{ifsap-schapter}{#1}{#2}{#3}%
+       \fi}
+      {\ParseLaTeXeHeading{\ei@chapinstance}{#1}{#2}{#3}}}
+  % apêndices/anexos: instância própria e "APÊNDICE A" no sumário
+  \let\ei@numberline@orig\numberline
+  \newcommand\ei@tocprefix[1]{\def\numberline##1{\ei@numberline@orig{#1##1}}}
+  \def\ei@appendixhook{\gdef\ei@chapinstance{ifsap-apx}%
+    \addtocontents{toc}{\protect\ei@tocprefix{\@chapapp}}}
+  % --- legendas: formato do pacote caption (10 pt, travessão, alinhada à
+  % esquerda, 2 pt até o conteúdo) com a marcação do latex-lab
+  % \caption* (sem número e sem entrada na lista, do pacote caption, usado
+  % por exemplo na linha "Fonte:"): mesmo formato, como parágrafo comum
+  \newcommand\ei@captionstar[2][]{\par\vskip2\p@\begingroup
+    \footnotesize\parindent\z@\leftskip\z@\rightskip\z@
+    \parfillskip\z@\@plus1fil\hangindent\z@
+    \strut#2\strut\par\endgroup\vskip2\p@}
+  \AddToHook{begindocument}{%
+    \DeclareRobustCommand\caption{\@ifstar\ei@captionstar\ei@labcaption}%
+    \let\@caption\ei@classcaption
+    \long\def\@makecaption#1#2{%
+      \UseHookWithArguments{cmd/@makecaption/before}{2}{#1}{#2}%
+      \UseTaggingSocket{caption/begin}{\@current@float@struct}%
+      \footnotesize\parindent\z@\leftskip\z@\rightskip\z@
+      \parfillskip\z@\@plus1fil\hangindent\z@
+      \UseTaggingSocket{caption/label/begin}#1\UseTaggingSocket{caption/label/end}%
+      \strut\space\textendash\space
+      \UseTaggingSocket{para/begin}#2\strut\par
+      \UseTaggingSocket{caption/end}%
+      \vskip1\p@}% 2 pt menos a profundidade extra do \strut
+  }
+  % --- citação longa (quote): com a marcação, vira um bloco do latex-lab;
+  % mesmas medidas da classe (recuo de 4 cm, 10 pt, espaço simples, 12 pt
+  % antes e depois, sem recuo de parágrafo)
+  \EditInstance{block}{quote-1}{left-margin=40mm, right-margin=0pt,
+    begin-vspace=12pt, begin-extra-vspace=0pt, end-vspace=0pt,
+    end-extra-vspace=0pt, para-vspace=0pt, para-indent=0pt}
+  \AddToHook{begindocument}{%
+    \DeclareDocumentEnvironment{quote}{!O{}}
+      {\par\footnotesize\singlespacing\SimpleBlockEnv{quote}{#1}}{\BlockEnvEnd}}
+  % --- notas de rodapé: o latex-lab monta as notas com marcação; o layout
+  % da NBR 14724 (marca seguida de espaço e linhas seguintes alinhadas sob a
+  % primeira palavra) é aplicado pelos ganchos do latex-lab
+  \let\@makefntext\old@std@class@makefntext
+  \setlength\footnotemargin{-\maxdimen}
+  \AddToHook{fntext/para}{%
+    \SuspendTagging{ifsap/fn}%
+    \settowidth\@tempdima{\@makefnmark\space}%
+    \ResumeTagging{ifsap/fn}%
+    \hangindent\@tempdima\hangafter\@ne}
+  \AddToHook{fntext/begin}{\space}
+  % notas no pé da página (NBR 14724), como no PDF comum: o latex-lab as
+  % colocaria logo abaixo do texto
+  \AssignSocketPlug{build/column/outputbox}{floats-space-footnotes}
+  % --- bibunits: os arquivos auxiliares recebem registros da marcação
+  % (com @ no nome); são lidos com \makeatletter
+  \AtBeginDocument{%
+    % (no fim do bibunit, o bu.aux é relido: os registros da marcação já
+    % foram lidos com o .aux principal e são ignorados nessa releitura)
+    \patchcmd{\endbibunit}{\@input{bu.aux}}{\begingroup\makeatletter
+      \let\new@label@record\@gobbletwo\@input{bu.aux}\endgroup}{}{}%
+    \patchcmd{\@startbibunit}{\@input{\@bibunitname.aux}}{\makeatletter\@input{\@bibunitname.aux}}{}{}%
+    \patchcmd{\@finishstartedbibunit}{\@input{\@bibunitname.aux}}{\makeatletter\@input{\@bibunitname.aux}}{}{}%
+    % citações dentro de um bibunit (apêndices) gravam no arquivo auxiliar
+    % do bibunit, fechado antes de a página ser gravada: nelas não se criam
+    % novas marcações (o texto continua marcado como parte do parágrafo)
+    % (o babel guarda o código original em \org@bu@@citex)
+    \@for\ei@tmp:=bu@@citex,bu@@citew,org@bu@@citex,org@bu@@citew\do{%
+      \expandafter\patchcmd\csname\ei@tmp\endcsname
+        {\let\@auxout\@bibunitaux}{\let\@auxout\@bibunitaux\SuspendTagging{bibunits}}{}{}}%
+  }
+\fi

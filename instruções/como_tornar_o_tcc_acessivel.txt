@@ -1,0 +1,111 @@
+COMO TORNAR O TCC (E O MEMORIAL) ACESSÍVEL
+
+O trabalho deve poder ser lido por pessoas com deficiência, inclusive por
+quem usa leitores de tela (programas que leem o conteúdo em voz alta), como
+prevê a Lei nº 13.146/2015 (Lei Brasileira de Inclusão) e a Política de
+Inclusão e Acessibilidade do IFSul. Um PDF acessível também é mais fácil de
+pesquisar, copiar e indexar no repositório da Biblioteca.
+
+
+1. TEXTO ALTERNATIVO EM TODAS AS FIGURAS
+
+O texto alternativo é a descrição da imagem que o leitor de tela lê no lugar
+dela. Toda figura do trabalho (diagrama, gráfico, tela de sistema, foto)
+precisa de um.
+
+Como escrever:
+  - descreva, em uma ou duas frases, o que a figura mostra e a informação
+    que ela transmite no contexto do texto;
+  - não repita apenas o título da legenda ("Figura 1 - Arquitetura");
+  - em gráficos, informe a tendência ou os valores principais
+    ("Gráfico de barras: o tempo de resposta caiu de 800 ms para 120 ms após
+    a otimização");
+  - em diagramas, cite os elementos e as relações entre eles
+    ("Diagrama de casos de uso com dois atores, Cliente e Administrador; o
+    Cliente realiza pedidos e o Administrador gerencia o catálogo");
+  - em telas de sistema, diga qual tela é e o que se destaca nela.
+
+No LaTeX, use a chave alt do \includegraphics:
+
+  \includegraphics[width=0.8\textwidth,alt={Diagrama de casos de uso com
+  dois atores, Cliente e Administrador; ...}]{imagens/casos-de-uso.pdf}
+
+No Word: clique com o botão direito na imagem > Exibir Texto Alt (ou
+Editar Texto Alt) e escreva a descrição. Não marque "decorativo".
+
+
+2. TEXTO É TEXTO, NÃO IMAGEM
+
+Não insira como imagem: trechos de código, consultas SQL, tabelas, quadros,
+fórmulas ou blocos de texto. Digite o conteúdo (em LaTeX, use os ambientes
+table/quadro, equation, verbatim ou o pacote listings). Imagem de texto não
+é lida por leitor de tela nem encontrada em buscas.
+
+Nos anexos, prefira o PDF original do documento (a CTPS Digital e os
+documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
+
+
+3. TABELAS E QUADROS
+
+  - a primeira linha é o cabeçalho, com o nome de cada coluna;
+  - evite células mescladas e células vazias sem motivo;
+  - não use tabelas apenas para diagramar a página;
+  - no Word, a linha de cabeçalho deve estar marcada em
+    Layout da Tabela > Repetir Linhas de Cabeçalho (o modelo já faz isso).
+
+
+4. COR, CONTRASTE E LINKS
+
+  - não transmita informação apenas pela cor: em gráficos, use também
+    rótulos, padrões de preenchimento ou formas diferentes;
+  - garanta bom contraste entre texto e fundo (o modelo usa texto preto);
+  - escreva links descritivos, indicando o destino: "o guia do Scrum
+    (Schwaber; Sutherland, 2020)", e não "clique aqui".
+
+
+5. ESTRUTURA, IDIOMA E METADADOS
+
+  - use os títulos do modelo (\chapter, \section... no LaTeX; estilos
+    Título 1, 2 e 3 no Word): eles formam o sumário, os marcadores do PDF e a
+    navegação por títulos dos leitores de tela;
+  - legendas de figuras, quadros e tabelas com \caption (LaTeX) ou
+    Referências > Inserir Legenda (Word);
+  - idioma: o modelo já define português do Brasil. Trechos em outro idioma
+    (o Abstract) usam inglês, o que melhora a pronúncia do leitor de tela;
+  - título e autoria do PDF: no LaTeX, a classe texifsap preenche
+    automaticamente o título, a autoria, o assunto, as palavras-chave e o
+    idioma do PDF a partir de \title, \author e \keyword. No Word, preencha
+    Arquivo > Informações > Propriedades > Título.
+
+
+6. GERAR E VERIFICAR O PDF
+
+  - Word: Arquivo > Salvar como > PDF > Opções > marque "Marcas de estrutura
+    do documento para acessibilidade". Antes, use Revisão > Verificar
+    Acessibilidade e corrija o que for apontado.
+  - LaTeX: os modelos já geram PDF marcado (PDF/UA-2) automaticamente,
+    graças à linha \DocumentMetadata{...} no início do .tex — NÃO a remova.
+    A classe texifsap foi adaptada para que o PDF marcado tenha exatamente
+    a mesma formatação ABNT do PDF comum. O sistema LaTeX do Curso
+    (latex.projetos.sapucaia.ifsul.edu.br) tem todo o suporte necessário.
+    No seu computador, é preciso um LaTeX atualizado (TeX Live 2026 ou
+    MiKTeX atualizado; ver como_compilar_latex_localmente.txt). Se
+    aparecer o erro "No support files for \DocumentMetadata found",
+    atualize o LaTeX; como solução provisória, comente a linha (o PDF sai
+    igual, mas sem a marcação). Para conferir se o PDF saiu marcado, abra
+    as propriedades do documento no leitor de PDF ("PDF marcado: sim").
+  - Verificação: o PAC (PDF Accessibility Checker, gratuito) e o Adobe
+    Acrobat (Ferramentas > Acessibilidade) apontam problemas no PDF.
+
+
+CHECKLIST
+
+[ ] Toda figura tem texto alternativo que descreve o conteúdo e o sentido.
+[ ] Nenhum código, tabela, quadro, fórmula ou texto inserido como imagem.
+[ ] Tabelas e quadros com linha de cabeçalho e sem mesclagens desnecessárias.
+[ ] Informação não depende só de cor; contraste adequado.
+[ ] Links descritivos.
+[ ] Títulos com os estilos/comandos do modelo; legendas com \caption ou
+    Inserir Legenda.
+[ ] Título do documento preenchido nas propriedades do PDF.
+[ ] PDF gerado com marcas de acessibilidade (Word) e verificado.

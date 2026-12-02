@@ -16,6 +16,18 @@ Estrutura do template (importante para a configuração):
 O .tex fica numa subpasta e a classe/bibliografia ficam na raiz — por
 isso existe um passo de configuração específico em cada sistema.
 
+VERSÃO DO LATEX (PDF ACESSÍVEL)
+
+Os modelos começam com a linha \DocumentMetadata{...}, que gera um PDF
+acessível (marcado para leitores de tela). Ela exige um LaTeX recente:
+TeX Live 2026 ou MiKTeX atualizado. Os pacotes das distribuições Linux
+(apt) costumam trazer versões antigas; nesse caso, instale o TeX Live
+completo pelo site oficial (tug.org/texlive, "install-tl"). No MiKTeX,
+use o MiKTeX Console > Updates > Update now. Se a sua instalação não
+suportar o recurso, a compilação para com o erro "No support files for
+\DocumentMetadata found": atualize o LaTeX ou, provisoriamente, comente
+essa linha. O sistema LaTeX do Curso já tem tudo instalado.
+
 A ORDEM DE COMPILAÇÃO (o "ritual" do LaTeX)
 
 O LaTeX resolve citações, referências cruzadas e sumário em etapas.
