@@ -37,14 +37,31 @@ No LaTeX, se faltar o texto alternativo, a compilação mostra o aviso
 "FIGURA SEM TEXTO ALTERNATIVO", com o nome do arquivo da figura. Não ignore
 esse aviso: sem a chave alt, o leitor de tela lê apenas o nome do arquivo.
 
-Figuras em PDF (exportadas do draw.io, Inkscape, LibreOffice, Python...):
-os textos dentro delas precisam ter mapeamento Unicode, senão o PDF final
-reprova na validação PDF/UA. O jeito mais simples é exportar a figura com
-os textos convertidos em curvas (no Inkscape: Salvar como PDF > "Converter
-textos em caminhos"; no draw.io: exportar como PDF ou SVG e converter no
-Inkscape) ou converter o PDF pronto com o Ghostscript:
+Figuras em PDF exportadas de outros programas (draw.io, LibreOffice,
+Word, matplotlib, Inkscape antigo): alguns programas embutem as fontes dos
+rótulos SEM o mapeamento de caracteres (ToUnicode). A figura parece certa,
+mas o leitor de tela não sabe que texto está ali, copiar o texto dá lixo e
+o PDF do trabalho inteiro reprova na validação PDF/UA.
+
+  Na dúvida, converta: não dá para perceber o problema olhando nem
+  copiando o texto (o leitor de PDF costuma "adivinhar" as letras), e a
+  conversão não tem prejuízo. Para conferir de fato: no Linux,
+  "pdffonts figura.pdf" mostra "no" na coluna "uni"; ou valide o PDF
+  final com o veraPDF ou o PAC.
+
+  Como converter, no Inkscape (gratuito):
+    1. Arquivo > Abrir o PDF da figura (importação com as opções padrão);
+    2. Arquivo > Salvar como... > tipo "PDF do Inkscape (*.pdf)";
+    3. nas opções do PDF, marque "Converter texto em caminhos";
+    4. salve com outro nome e use esse arquivo no \includegraphics.
+  Figuras do draw.io, LibreOffice Draw ou matplotlib também podem ser
+  exportadas em SVG: abra o SVG no Inkscape e siga os passos 2 a 4.
+  Com o Ghostscript, pelo terminal:
 
   gs -o figura-curvas.pdf -sDEVICE=pdfwrite -dNoOutputFonts figura.pdf
+
+Converter em curvas não muda a qualidade (continua vetorial); o texto da
+figura deixa de ser texto, e quem a descreve é o texto alternativo.
 
 A informação da figura continua acessível pelo texto alternativo. Figuras
 com textos LaTeX (como_inserir_figura_vetorizada_com_textos_latex.txt) não

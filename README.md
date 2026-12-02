@@ -52,10 +52,38 @@ O TCC e o memorial devem ser **documentos acessíveis**, que possam ser lidos po
 - **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `exemplo-tcc.tex`); se faltar, a compilação avisa "FIGURA SEM TEXTO ALTERNATIVO"; no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
 - **Texto é texto**: nada de código, tabelas, quadros, fórmulas ou textos inseridos como imagem. Fórmulas com `equation` (LaTeX) ou *Inserir > Equação* (Word); código com o ambiente `Verbatim` do pacote `fancyvrb` (os pacotes `listings` e `minted` ainda não funcionam com o PDF acessível). Há exemplos de fórmula e de código na Metodologia do modelo.
 - **Tabelas e quadros com linha de cabeçalho**, sem mesclagens desnecessárias. No LaTeX, a classe marca a primeira linha como cabeçalho no PDF; para outro caso, use `\linhasdecabecalho{...}`.
-- **Figuras em PDF com textos convertidos em curvas** (ou com textos LaTeX), e trechos longos em outro idioma em `otherlanguage` — o Abstract já é marcado como inglês.
+- **Figuras em PDF feitas em outros programas sem fontes "quebradas"**: veja [abaixo](#figuras-em-pdf-feitas-em-outros-programas) como verificar e corrigir.
+- **Trechos longos em outro idioma** em `otherlanguage`; o Abstract já é marcado como inglês.
 - **Informação que não depende só de cor**, bom contraste e **links descritivos**.
 - **Títulos, legendas, idioma e metadados**: use os títulos e as legendas do modelo. No LaTeX, a classe preenche automaticamente o título, a autoria e o idioma do PDF; no Word, preencha o título em *Arquivo > Informações > Propriedades* e gere o PDF com *Marcas de estrutura do documento para acessibilidade*.
 - **PDF acessível (marcado)**: os modelos LaTeX começam com a linha `\DocumentMetadata{...}`, que gera um PDF marcado (PDF/UA-2), legível por leitores de tela, com a mesma formatação do PDF comum. Não remova essa linha. O sistema LaTeX do Curso já tem suporte; no seu computador, é preciso um LaTeX atualizado (veja `instruções/como_compilar_latex_localmente.txt`).
+
+### Figuras em PDF feitas em outros programas
+
+**O problema.** Quando um programa (draw.io, LibreOffice, Word, matplotlib, um Inkscape antigo) exporta uma figura em PDF, ele embute as fontes dos textos da figura: rótulos, legendas dos eixos, nomes das caixas. Cada fonte embutida deveria levar uma tabela que diz qual letra cada desenho de caractere representa, chamada mapeamento Unicode (*ToUnicode*). Alguns programas omitem essa tabela. O PDF continua com a aparência certa, mas:
+
+- o leitor de tela não sabe que texto está ali;
+- copiar ou pesquisar o texto da figura dá lixo;
+- o PDF/UA exige que todo texto tenha esse mapeamento, então a validação reprova o trabalho inteiro por causa da figura.
+
+**A solução.** *Converter os textos em curvas* transforma cada letra num desenho vetorial comum: deixa de haver fonte e, portanto, o problema. A qualidade visual é a mesma, porque continua vetorial. O texto da figura deixa de ser texto, mas isso não prejudica a acessibilidade: quem descreve a figura para o leitor de tela é o texto alternativo (`alt`), e não os rótulos internos.
+
+**Na dúvida, converta.** Nem todo PDF tem o problema, pois muitos programas já incluem o mapeamento, mas não dá para perceber olhando nem copiando o texto: o leitor de PDF costuma "adivinhar" as letras e colar o texto certo mesmo quando o mapeamento falta. Como a conversão não tem prejuízo, a regra mais simples é **converter sempre** as figuras em PDF feitas em outros programas. Para conferir de fato: no Linux, `pdffonts figura.pdf` mostra `no` na coluna `uni` quando falta o mapeamento; ou valide o PDF final do trabalho com o veraPDF ou o PAC.
+
+**Como converter, com o Inkscape** (gratuito, para Windows, Linux e macOS):
+
+1. Abra o PDF da figura no Inkscape (*Arquivo > Abrir*) e confirme a importação com as opções padrão.
+2. Use *Arquivo > Salvar como...* e escolha o tipo *PDF do Inkscape (\*.pdf)*.
+3. Na janela de opções do PDF, marque *Converter texto em caminhos* (*Convert text to paths*).
+4. Salve com outro nome (ex.: `figura-curvas.pdf`) e use esse arquivo no `\includegraphics`, com o texto alternativo.
+
+Figuras do draw.io, do LibreOffice Draw ou do matplotlib também podem ser exportadas em **SVG**: abra o SVG no Inkscape e siga os passos 2 a 4. Quem tem o Ghostscript instalado converte direto pelo terminal:
+
+```bash
+gs -o figura-curvas.pdf -sDEVICE=pdfwrite -dNoOutputFonts figura.pdf
+```
+
+Figuras feitas com textos LaTeX (`instruções/como_inserir_figura_vetorizada_com_textos_latex.txt`) não têm esse problema, pois os textos são do próprio documento.
 
 **Validação:** os PDFs de exemplo do TCC e do memorial passam, sem nenhuma falha, na validação **PDF/UA-2** do [veraPDF](https://verapdf.org) (validador de referência da PDF Association) e têm o mesmo layout da versão sem marcação. Para validar o seu PDF, use `make validar` (veraPDF instalado ou Docker), o PAC (*PDF Accessibility Checker*) ou o Adobe Acrobat. Os validadores conferem a estrutura; a qualidade dos textos alternativos depende do autor.
 
@@ -74,7 +102,7 @@ O passo a passo e um checklist estão em `instruções/como_tornar_o_tcc_acessiv
 **Limitações conhecidas:**
 - os pacotes `listings` e `minted` ainda não são compatíveis com o PDF marcado (use `Verbatim`, do `fancyvrb`);
 - no pdfLaTeX, as fórmulas levam o código LaTeX como descrição, e não MathML;
-- figuras em PDF feitas em outros programas precisam ter os textos convertidos em curvas para não reprovar na validação;
+- figuras em PDF exportadas de outros programas podem conter fontes sem mapeamento de caracteres, o que reprova o PDF na validação; nesse caso, converta os textos em curvas (veja [Figuras em PDF feitas em outros programas](#figuras-em-pdf-feitas-em-outros-programas));
 - o modelo Word ainda não foi validado com o Verificador de Acessibilidade do Word nem com o PAC.
 
 **Contato:** problemas de acessibilidade nos modelos podem ser relatados nas *issues* deste repositório.
