@@ -1054,6 +1054,14 @@ Versão: \currversion^^J
 \@clubpenalty=10000
 \widowpenalty=10000
 
+% Linhas de cabeçalho da próxima tabela/quadro (PDF marcado). Use dentro do
+% ambiente table/quadro, antes do tabular. Padrão: 1 (a primeira linha).
+%   \linhasdecabecalho{1,2}  -> as duas primeiras linhas são cabeçalho
+%   \linhasdecabecalho{}     -> tabela sem linha de cabeçalho
+% Sem \DocumentMetadata o comando não faz nada.
+\newcommand\linhasdecabecalho[1]{%
+  \ifei@tagheads\tagpdfsetup{table/header-rows={#1}}\fi}
+
 %==============================================================================
 % PDF marcado (acessível) -- ativo só com \DocumentMetadata{...,tagging=on}
 % Reproduz, com os templates do LaTeX (latex-lab), a mesma formatação ABNT
@@ -1063,6 +1071,31 @@ Versão: \currversion^^J
 \ifei@tagheads
   % --- quadro: tipo de float conhecido pela marcação (legenda e rótulo)
   \tagpdfsetup{float/new=quadro}
+  % --- tabelas e quadros: a 1ª linha é cabeçalho (células TH), para o
+  % leitor de tela anunciar o nome da coluna de cada célula. Para outra
+  % quantidade de linhas, ou nenhuma, use \linhasdecabecalho (abaixo).
+  \tagpdfsetup{table/header-rows={1}}
+  % linhas das tabelas (\hline e as verticais "|") são decoração: marcadas
+  % como artefato, para o leitor de tela ignorá-las (o latex-lab só faz
+  % isso para o \cline e o booktabs)
+  \patchcmd\hline{\hrule\@height\arrayrulewidth}
+    {\tagmcbegin{artifact}\hrule\@height\arrayrulewidth\tagmcend}{}
+    {\ClassWarningNoLine{texifsap}{\string\hline\space n\string~ao marcado}}
+  \protected\def\ei@vline{\tagmcbegin{artifact}\vline\tagmcend}
+  \def\@arrayrule{\@addtopreamble\ei@vline}
+  % --- idioma dos trechos: texto em outro idioma (Abstract, ou
+  % \begin{otherlanguage}{english}) recebe o atributo Lang no PDF, para o
+  % leitor de tela trocar a pronúncia
+  \if@english\def\ei@mainlang{english}\else\def\ei@mainlang{brazilian}\fi
+  \@namedef{ei@bcp@brazilian}{pt-BR}%
+  \@namedef{ei@bcp@english}{en-US}%
+  \@namedef{ei@bcp@spanish}{es}%
+  \AddBabelHook{texifsap}{afterextras}{%
+    \ifdefstrequal\languagename\ei@mainlang
+      {\tagpdfsetup{text/lang=}}%
+      {\@ifundefined{ei@bcp@\languagename}{}{%
+        \edef\ei@tmp{\noexpand\tagpdfsetup
+          {text/lang=\csname ei@bcp@\languagename\endcsname}}\ei@tmp}}}
   % --- títulos de capítulo
   % (title-format: título longo continua na margem, sem recuo sob o número)
   \DeclareInstance{headformat}{ifsap-chapter}{hang}
@@ -1158,7 +1191,7 @@ Versão: \currversion^^J
       \footnotesize\parindent\z@\leftskip\z@\rightskip\z@
       \parfillskip\z@\@plus1fil\hangindent\z@
       \UseTaggingSocket{caption/label/begin}#1\UseTaggingSocket{caption/label/end}%
-      \strut\space\textendash\space
+      \strut\space\tagmcbegin{artifact}\textendash\tagmcend\space
       \UseTaggingSocket{para/begin}#2\strut\par
       \UseTaggingSocket{caption/end}%
       \vskip1\p@}% 2 pt menos a profundidade extra do \strut

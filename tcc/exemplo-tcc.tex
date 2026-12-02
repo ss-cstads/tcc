@@ -493,7 +493,9 @@ Tabela~\ref{tabela} e o Quadro~\ref{quadro1}.
 %   \begin{table}. QUADRO (informações textuais/qualitativas): fechado
 %   em todas as bordas, use \begin{quadro}.
 % - ACESSIBILIDADE: mantenha a primeira linha como cabeçalho, com o nome
-%   de cada coluna; não deixe células vazias sem motivo nem use mesclagem
+%   de cada coluna (a classe a marca como cabeçalho no PDF; se forem mais
+%   linhas, ou nenhuma, use \linhasdecabecalho{1,2} ou \linhasdecabecalho{}
+%   antes do tabular); não deixe células vazias sem motivo nem use mesclagem
 %   apenas para efeito visual; nunca insira tabela ou quadro como imagem.
 \begin{table}[htbp]
 \caption{Nome da Tabela}\label{tabela}

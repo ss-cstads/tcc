@@ -4,6 +4,8 @@
 #   make tcc       -> tcc/exemplo-tcc.pdf
 #   make memorial  -> memorial/memorial-aproveitamento.pdf
 #   make clean     -> remove os arquivos auxiliares (os PDFs sao mantidos)
+#   make validar   -> valida os PDFs como PDF/UA-2 (acessibilidade) com o
+#                     veraPDF instalado ou, se nao houver, com o Docker
 
 export PATH := $(HOME)/bin:$(PATH)
 
@@ -40,4 +42,14 @@ clean:
 	@echo ---------------------------------------------------
 	@echo Directories cleaned
 
-.PHONY: all tcc memorial clean
+PDFS = tcc/exemplo-tcc.pdf memorial/memorial-aproveitamento.pdf
+
+validar:
+	@if command -v verapdf >/dev/null 2>&1; then \
+	  verapdf --flavour ua2 --format text $(PDFS); \
+	else \
+	  docker run --rm --network none -v "$(CURDIR)":/data -w /data \
+	    verapdf/cli:latest --flavour ua2 --format text $(PDFS); \
+	fi
+
+.PHONY: all tcc memorial clean validar

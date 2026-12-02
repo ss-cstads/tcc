@@ -33,6 +33,19 @@ No LaTeX, use a chave alt do \includegraphics:
 No Word: clique com o botão direito na imagem > Exibir Texto Alt (ou
 Editar Texto Alt) e escreva a descrição. Não marque "decorativo".
 
+Figuras em PDF (exportadas do draw.io, Inkscape, LibreOffice, Python...):
+os textos dentro delas precisam ter mapeamento Unicode, senão o PDF final
+reprova na validação PDF/UA. O jeito mais simples é exportar a figura com
+os textos convertidos em curvas (no Inkscape: Salvar como PDF > "Converter
+textos em caminhos"; no draw.io: exportar como PDF ou SVG e converter no
+Inkscape) ou converter o PDF pronto com o Ghostscript:
+
+  gs -o figura-curvas.pdf -sDEVICE=pdfwrite -dNoOutputFonts figura.pdf
+
+A informação da figura continua acessível pelo texto alternativo. Figuras
+com textos LaTeX (como_inserir_figura_vetorizada_com_textos_latex.txt) não
+têm esse problema, pois os textos são do próprio documento.
+
 
 2. TEXTO É TEXTO, NÃO IMAGEM
 
@@ -47,7 +60,14 @@ documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
 
 3. TABELAS E QUADROS
 
-  - a primeira linha é o cabeçalho, com o nome de cada coluna;
+  - a primeira linha é o cabeçalho, com o nome de cada coluna. No LaTeX,
+    a classe marca a primeira linha como cabeçalho no PDF (o leitor de tela
+    anuncia o nome da coluna ao ler cada célula). Se o cabeçalho ocupar
+    mais linhas, ou se a tabela não tiver cabeçalho (ex.: quadro com um
+    trecho de código), informe dentro do ambiente table/quadro, antes do
+    tabular:
+        \linhasdecabecalho{1,2}   % as duas primeiras linhas
+        \linhasdecabecalho{}      % nenhuma linha de cabeçalho
   - evite células mescladas e células vazias sem motivo;
   - não use tabelas apenas para diagramar a página;
   - no Word, a linha de cabeçalho deve estar marcada em
@@ -70,8 +90,11 @@ documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
     navegação por títulos dos leitores de tela;
   - legendas de figuras, quadros e tabelas com \caption (LaTeX) ou
     Referências > Inserir Legenda (Word);
-  - idioma: o modelo já define português do Brasil. Trechos em outro idioma
-    (o Abstract) usam inglês, o que melhora a pronúncia do leitor de tela;
+  - idioma: o modelo já define português do Brasil, e o Abstract é marcado
+    no PDF como inglês, para o leitor de tela trocar a pronúncia. Para
+    outro trecho longo em inglês (uma citação, por exemplo), use
+        \begin{otherlanguage}{english} ... \end{otherlanguage}
+    e ele também será marcado como inglês;
   - título e autoria do PDF: no LaTeX, a classe texifsap preenche
     automaticamente o título, a autoria, o assunto, as palavras-chave e o
     idioma do PDF a partir de \title, \author e \keyword. No Word, preencha
@@ -94,18 +117,27 @@ documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
     atualize o LaTeX; como solução provisória, comente a linha (o PDF sai
     igual, mas sem a marcação). Para conferir se o PDF saiu marcado, abra
     as propriedades do documento no leitor de PDF ("PDF marcado: sim").
-  - Verificação: o PAC (PDF Accessibility Checker, gratuito) e o Adobe
-    Acrobat (Ferramentas > Acessibilidade) apontam problemas no PDF.
+  - Verificação: os PDFs de exemplo do TCC e do memorial são validados
+    com o veraPDF (perfil PDF/UA-2), sem nenhuma falha. Para validar o seu
+    PDF, use o veraPDF (https://verapdf.org, gratuito; no projeto, o
+    comando "make validar" o executa), o PAC (PDF Accessibility Checker,
+    gratuito, Windows) ou o Adobe Acrobat (Ferramentas > Acessibilidade).
+    Os validadores conferem a estrutura; a qualidade dos textos
+    alternativos e das descrições depende de você.
 
 
 CHECKLIST
 
 [ ] Toda figura tem texto alternativo que descreve o conteúdo e o sentido.
 [ ] Nenhum código, tabela, quadro, fórmula ou texto inserido como imagem.
-[ ] Tabelas e quadros com linha de cabeçalho e sem mesclagens desnecessárias.
+[ ] Tabelas e quadros com linha de cabeçalho e sem mesclagens desnecessárias
+    (no LaTeX, \linhasdecabecalho se não for só a primeira linha).
+[ ] Figuras em PDF com textos convertidos em curvas (ou textos LaTeX).
+[ ] Trechos longos em outro idioma em otherlanguage.
 [ ] Informação não depende só de cor; contraste adequado.
 [ ] Links descritivos.
 [ ] Títulos com os estilos/comandos do modelo; legendas com \caption ou
     Inserir Legenda.
 [ ] Título do documento preenchido nas propriedades do PDF.
-[ ] PDF gerado com marcas de acessibilidade (Word) e verificado.
+[ ] PDF gerado com marcas de acessibilidade (Word) e verificado
+    (veraPDF, PAC ou Acrobat).

@@ -51,10 +51,13 @@ O TCC e o memorial devem ser **documentos acessíveis**, que possam ser lidos po
 
 - **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `exemplo-tcc.tex`); no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
 - **Texto é texto**: nada de código, tabelas, quadros, fórmulas ou textos inseridos como imagem.
-- **Tabelas e quadros com linha de cabeçalho**, sem mesclagens desnecessárias.
+- **Tabelas e quadros com linha de cabeçalho**, sem mesclagens desnecessárias. No LaTeX, a classe marca a primeira linha como cabeçalho no PDF; para outro caso, use `\linhasdecabecalho{...}`.
+- **Figuras em PDF com textos convertidos em curvas** (ou com textos LaTeX), e trechos longos em outro idioma em `otherlanguage` — o Abstract já é marcado como inglês.
 - **Informação que não depende só de cor**, bom contraste e **links descritivos**.
 - **Títulos, legendas, idioma e metadados**: use os títulos e as legendas do modelo. No LaTeX, a classe preenche automaticamente o título, a autoria e o idioma do PDF; no Word, preencha o título em *Arquivo > Informações > Propriedades* e gere o PDF com *Marcas de estrutura do documento para acessibilidade*.
 - **PDF acessível (marcado)**: os modelos LaTeX começam com a linha `\DocumentMetadata{...}`, que gera um PDF marcado (PDF/UA-2), legível por leitores de tela, com a mesma formatação do PDF comum. Não remova essa linha. O sistema LaTeX do Curso já tem suporte; no seu computador, é preciso um LaTeX atualizado (veja `instruções/como_compilar_latex_localmente.txt`).
+
+**Validação:** os PDFs de exemplo do TCC e do memorial passam, sem nenhuma falha, na validação **PDF/UA-2** do [veraPDF](https://verapdf.org) (validador de referência da PDF Association) e têm o mesmo layout da versão sem marcação. Para validar o seu PDF, use `make validar` (veraPDF instalado ou Docker), o PAC (*PDF Accessibility Checker*) ou o Adobe Acrobat. Os validadores conferem a estrutura; a qualidade dos textos alternativos depende do autor.
 
 O passo a passo e um checklist estão em `instruções/como_tornar_o_tcc_acessivel.txt`.
 
