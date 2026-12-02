@@ -809,6 +809,10 @@ Versão: \currversion^^J
 \DeclareRobustCommand{\citelastsep}{\ifei@citeparen;\space\else\ifNAT@swa;\space\else\space\citeandname\space\fi\fi}
 % URLs das referencias na mesma fonte do texto (e com quebra de linha)
 \urlstyle{same}
+% xurl: permite quebrar o endereco em qualquer caractere (sem inserir hifen).
+% Sem ele, enderecos com hifens ou trechos longos sem "/" ultrapassavam a
+% margem direita (ex.: https://site.com/como-desenvolver-aplicacoes-web-...)
+\RequirePackage{xurl}
 
 % NBR 6023: referencias em espaco simples, alinhadas somente a' margem
 % esquerda e separadas entre si por uma linha em branco
