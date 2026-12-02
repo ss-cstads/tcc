@@ -1,31 +1,90 @@
 DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
 
-REGRA (Regulamento do TCC vigente a partir de 2026/2, art. 35, parágrafo
-único): o uso de ferramentas de IA generativa na escrita e/ou revisão do
-conteúdo deve ser declarado EXPLICITAMENTE no trabalho, listando as
-ferramentas e descrevendo onde foram empregadas (por exemplo, textos,
-tabelas, gráficos, citações). O uso dessas ferramentas não exime o
-acadêmico da responsabilidade sobre todo o conteúdo, inclusive em caso de
-plágio. O uso de IA na AUTORIA INTELECTUAL do trabalho é considerado
-plágio e anula o TCC. A declaração também atende à Portaria CNPq
-nº 2.664/2026.
+O QUE OBRIGA A DECLARAR
+
+Regulamento do TCC (vigente a partir de 2026/2, art. 35, parágrafo único):
+o uso de ferramentas de IA generativa na escrita e/ou revisão do conteúdo
+deve ser declarado EXPLICITAMENTE no trabalho, listando as ferramentas e
+descrevendo onde foram empregadas (por exemplo, textos, tabelas, gráficos,
+citações). O uso dessas ferramentas não exime o acadêmico da
+responsabilidade sobre todo o conteúdo, inclusive em caso de plágio. O uso
+de IA na AUTORIA INTELECTUAL do trabalho é considerado plágio e anula o
+TCC.
+
+
+REGRAS DO CURSO PARA O USO DE IA (PORTARIAS DO CNPq)
+
+O Curso adota como REGRA para o TCC e para o memorial as Portarias do
+CNPq nº 2.664/2026 (Política de Integridade na Atividade Científica) e
+nº 3.004/2026 (diretrizes para o uso de Inteligência Artificial
+Generativa e Preditiva na pesquisa), originalmente dirigidas à pesquisa
+apoiada pelo CNPq. Pela Portaria nº 3.004/2026:
+
+1. Declare o uso de IA generativa em TODAS as fases do trabalho:
+   concepção, levantamento bibliográfico, coleta e análise de dados,
+   geração ou correção de código, redação, revisão (art. 4º). Para cada
+   uso, informe:
+     - a ferramenta e a sua versão, quando disponível;
+     - a fase do trabalho em que foi utilizada;
+     - a finalidade específica (ex.: revisão gramatical, sumarização,
+       estruturação de tabelas, análise de consistência, geração ou
+       correção de código);
+     - e, pelo Regulamento do TCC, onde foi empregada.
+   A declaração fica em seção específica do próprio documento (art. 4º,
+   § 1º).
+
+2. IA preditiva: se o trabalho TREINOU modelos de aprendizado de máquina
+   (classificação, agrupamento, árvores de decisão, redes neurais,
+   análise bayesiana etc.), declare-o formalmente (art. 9º), além de
+   descrever os modelos, os dados e o treinamento na Metodologia.
+
+3. Responsabilidade: você responde por TODO o conteúdo produzido com
+   auxílio de IA, inclusive afirmações, citações, dados, referências,
+   análises e código (art. 6º). Confira cada referência na fonte
+   original: ferramentas de IA inventam autores, títulos e DOIs. Essa
+   verificação não pode ser delegada à própria IA (art. 6º, § 1º).
+
+4. Dados pessoais e informações sigilosas (arts. 5º a 7º):
+     - não insira dados pessoais (de entrevistados, usuários, clientes)
+       em ferramentas de IA sem antes anonimizá-los (LGPD);
+     - não insira conteúdo sigiloso ou de acesso restrito, como código,
+       documentos ou dados da organização estudada ou em que você
+       trabalhou (no memorial, cuidado com contratos, sistemas e dados
+       de clientes);
+     - planos gratuitos podem usar o que você digita para treinar
+       modelos, o que compromete a confidencialidade.
+
+
+ONDE E COMO ESCREVER
 
 No exemplo-tcc.tex, a declaração fica na seção "Declaração sobre uso de
-Inteligência Artificial", ao final do capítulo de conclusões. Use um
+Inteligência Artificial", ao final do capítulo de conclusões; no
+memorial, na seção de mesmo nome, nas considerações finais. Use um
 parágrafo nos seguintes moldes:
 
 Na elaboração deste trabalho, utilizou-se a ferramenta de inteligência
 artificial generativa [NOME E VERSÃO, ex.: ChatGPT, modelo GPT-5, da
-OpenAI], entre [mês/ano] e [mês/ano], exclusivamente para [FINALIDADES,
-ex.: revisão ortográfica e gramatical, sugestões de reformulação de
-trechos previamente redigidos pelo autor e tradução do resumo para a
-língua inglesa], nos seguintes pontos do trabalho: [ONDE, ex.: revisão do
-texto dos Capítulos 1 e 2 e tradução do Abstract]. A ferramenta não foi utilizada para gerar dados,
-análises, interpretações ou conclusões. Todo o conteúdo sugerido foi
-revisado, editado e validado pelo autor, que assume integral
-responsabilidade pelo texto final, pela exatidão das informações e pela
-autoria intelectual do trabalho.
+OpenAI], entre [mês/ano] e [mês/ano], nas fases de [FASES, ex.: redação e
+revisão], exclusivamente para [FINALIDADES, ex.: revisão ortográfica e
+gramatical, sugestões de reformulação de trechos previamente redigidos
+pelo autor e tradução do resumo para a língua inglesa], nos seguintes
+pontos do trabalho: [ONDE, ex.: Capítulos 1 e 2 e Abstract]. A
+ferramenta não foi utilizada para gerar dados, análises, interpretações
+ou conclusões, e nela não foram inseridos dados pessoais nem informações
+sigilosas. Todo o conteúdo sugerido foi revisado, editado e validado pelo
+autor, inclusive as citações e as referências, que foram conferidas nas
+fontes originais; o autor assume integral responsabilidade pelo texto
+final, pela exatidão das informações e pela autoria intelectual do
+trabalho.
+
+Se o trabalho treinou modelos de IA preditiva, acrescente, por exemplo:
+
+Foram treinados modelos de aprendizado de máquina [TIPO, ex.: árvore de
+decisão e rede neural], com [BIBLIOTECA E VERSÃO, ex.: scikit-learn 1.6],
+a partir de [DADOS], conforme descrito na Seção [N] da Metodologia.
 
 Caso nenhuma ferramenta tenha sido utilizada, declare-o expressamente.
 
-(Modelo de parágrafo adaptado do repositório texufpel da UFPel.)
+(Modelo de parágrafo adaptado do repositório texufpel da UFPel e
+atualizado conforme a Portaria CNPq nº 3.004, de 16 de novembro de 2026,
+publicada no Diário Oficial da União de 18 de novembro de 2026.)
