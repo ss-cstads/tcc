@@ -13,6 +13,7 @@
 
 \usepackage[utf8]{inputenc} % acentuacao
 \usepackage{graphicx} % para inserir figuras
+\usepackage{fancyvrb} % trechos de código (Verbatim); listings e minted ainda não são compatíveis com o PDF acessível
 \usepackage{array} % células de quadros alinhadas à esquerda: >{\raggedright\arraybackslash}p{...}
 \graphicspath{{imagens/}}
 \usepackage[T1]{fontenc}
@@ -346,16 +347,13 @@ consulta e o resultado obtido com ela.
 \begin{quadro}[htbp]
 \caption{Exemplo de consulta SQL utilizada na validação de dados (nomes anonimizados)}
 \label{quadro-evidencia}
-\linhasdecabecalho{}% este quadro não tem linha de cabeçalho
-\centering\begin{tabular}{|p{12cm}|}
-\hline
-{\ttfamily\small SELECT p.id, p.situacao, u.nome AS responsavel}\\
-{\ttfamily\small FROM TABELA\_PEDIDOS p}\\
-{\ttfamily\small JOIN TABELA\_USUARIOS u ON u.id = p.id\_usuario}\\
-{\ttfamily\small WHERE p.situacao = 'PENDENTE'}\\
-{\ttfamily\small \ \ AND p.data\_criacao < CURRENT\_DATE - 30;}\\
-\hline
-\end{tabular}
+\begin{Verbatim}[frame=single, fontsize=\small, xleftmargin=2cm, xrightmargin=2cm]
+SELECT p.id, p.situacao, u.nome AS responsavel
+FROM TABELA_PEDIDOS p
+JOIN TABELA_USUARIOS u ON u.id = p.id_usuario
+WHERE p.situacao = 'PENDENTE'
+  AND p.data_criacao < CURRENT_DATE - 30;
+\end{Verbatim}
 \begin{flushleft}
 {\small Fonte: Elaboração própria.}
 \end{flushleft}

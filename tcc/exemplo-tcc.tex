@@ -13,6 +13,8 @@
 
 \usepackage[utf8]{inputenc} % acentuacao
 \usepackage{graphicx} % para inserir figuras
+\usepackage{amsmath} % fórmulas (\text, ambientes align etc.)
+\usepackage{fancyvrb} % trechos de código (Verbatim); listings e minted ainda não são compatíveis com o PDF acessível
 \graphicspath{{imagens/}}   % pasta padrão das figuras (necessário p/ .pdf_tex)
 \usepackage[T1]{fontenc}
 
@@ -442,6 +444,42 @@ indicados no canto inferior esquerdo.}]{imagens/figura.pdf}\\
 \end{flushleft}
 \label{figura}
 \end{figure}
+
+Quando a pesquisa usar métricas de avaliação, apresente a fórmula de
+cada uma e explique as suas variáveis, como a acurácia na
+Equação~\ref{eq:acuracia}, em que $VP$ e $VN$ são os verdadeiros
+positivos e negativos e $FP$ e $FN$, os falsos positivos e negativos.
+
+%ACESSIBILIDADE: digite as fórmulas com os recursos matemáticos do LaTeX
+%(ambiente equation ou $...$ no meio do texto), nunca como imagem: no PDF
+%acessível, cada fórmula é marcada como fórmula e leva junto o seu código
+%LaTeX. Explique no texto o significado da fórmula e de cada variável.
+\begin{equation}
+\text{Acurácia} = \frac{VP + VN}{VP + VN + FP + FN}
+\label{eq:acuracia}
+\end{equation}
+
+Trechos curtos de código, quando forem essenciais para explicar a
+solução, são apresentados como quadro, como no Quadro~\ref{quadro-codigo}.
+O código-fonte completo não deve ser transcrito no texto: disponibilize-o
+em um repositório e indique o endereço.
+
+%ACESSIBILIDADE: código é texto. Use o ambiente Verbatim (pacote fancyvrb,
+%já carregado no início deste arquivo), nunca uma captura de tela. Os
+%pacotes listings e minted ainda não são compatíveis com o PDF acessível
+%(geram erro de marcação) e não devem ser usados.
+\begin{quadro}[htbp]
+\caption{Trecho de código da função que calcula a acurácia}
+\label{quadro-codigo}
+\begin{Verbatim}[frame=single, fontsize=\small]
+def acuracia(vp, vn, fp, fn):
+    """Calcula a acurácia a partir da matriz de confusão."""
+    return (vp + vn) / (vp + vn + fp + fn)
+\end{Verbatim}
+\begin{flushleft}
+{\small Fonte: Elaboração própria.}
+\end{flushleft}
+\end{quadro}
 
 %VARIANTE PARA TRABALHOS DE DESENVOLVIMENTO DE UM SISTEMA (Regulamento do
 %TCC, art. 5º, natureza IV): descomente o capítulo abaixo. Ele apresenta

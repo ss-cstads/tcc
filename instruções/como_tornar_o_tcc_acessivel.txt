@@ -33,6 +33,10 @@ No LaTeX, use a chave alt do \includegraphics:
 No Word: clique com o botão direito na imagem > Exibir Texto Alt (ou
 Editar Texto Alt) e escreva a descrição. Não marque "decorativo".
 
+No LaTeX, se faltar o texto alternativo, a compilação mostra o aviso
+"FIGURA SEM TEXTO ALTERNATIVO", com o nome do arquivo da figura. Não ignore
+esse aviso: sem a chave alt, o leitor de tela lê apenas o nome do arquivo.
+
 Figuras em PDF (exportadas do draw.io, Inkscape, LibreOffice, Python...):
 os textos dentro delas precisam ter mapeamento Unicode, senão o PDF final
 reprova na validação PDF/UA. O jeito mais simples é exportar a figura com
@@ -50,9 +54,19 @@ têm esse problema, pois os textos são do próprio documento.
 2. TEXTO É TEXTO, NÃO IMAGEM
 
 Não insira como imagem: trechos de código, consultas SQL, tabelas, quadros,
-fórmulas ou blocos de texto. Digite o conteúdo (em LaTeX, use os ambientes
-table/quadro, equation, verbatim ou o pacote listings). Imagem de texto não
-é lida por leitor de tela nem encontrada em buscas.
+fórmulas ou blocos de texto. Digite o conteúdo. Imagem de texto não é lida
+por leitor de tela nem encontrada em buscas.
+
+  - Fórmulas: no LaTeX, use o ambiente equation (ou $...$ no meio do texto);
+    no PDF acessível, cada fórmula é marcada como fórmula e leva junto o seu
+    código LaTeX. No Word, use Inserir > Equação. Explique no texto o
+    significado da fórmula e de cada variável (exemplo na Metodologia do
+    modelo).
+  - Código: no LaTeX, use o ambiente Verbatim do pacote fancyvrb (ou
+    verbatim) dentro de um quadro (exemplo na Metodologia do modelo). NÃO use
+    os pacotes listings e minted: eles ainda não são compatíveis com o PDF
+    acessível e geram erro de marcação. No Word, digite o código em um
+    quadro de uma célula, com fonte Courier New.
 
 Nos anexos, prefira o PDF original do documento (a CTPS Digital e os
 documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
@@ -130,6 +144,9 @@ CHECKLIST
 
 [ ] Toda figura tem texto alternativo que descreve o conteúdo e o sentido.
 [ ] Nenhum código, tabela, quadro, fórmula ou texto inserido como imagem.
+[ ] Fórmulas com equation/$...$ (LaTeX) ou Inserir > Equação (Word); código
+    com Verbatim (LaTeX, sem listings/minted) ou quadro com Courier New (Word).
+[ ] Nenhum aviso "FIGURA SEM TEXTO ALTERNATIVO" na compilação.
 [ ] Tabelas e quadros com linha de cabeçalho e sem mesclagens desnecessárias
     (no LaTeX, \linhasdecabecalho se não for só a primeira linha).
 [ ] Figuras em PDF com textos convertidos em curvas (ou textos LaTeX).

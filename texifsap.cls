@@ -722,23 +722,23 @@ Versão: \currversion^^J
 \setcounter{secnumdepth}{4} 
 
 \renewcommand{\section}{%
-  \@startsection{section}{1}{0pt}{18pt}{9pt}{\reset@font\large\bfseries}
+  \@startsection{section}{1}{0pt}{18pt}{9pt}{\reset@font\large\bfseries}%
 } 
 
 \renewcommand{\subsection}{%
-  \@startsection{subsection}{2}{0pt}{12pt}{6pt}{\reset@font\bfseries}
+  \@startsection{subsection}{2}{0pt}{12pt}{6pt}{\reset@font\bfseries}%
 } 
 
 \renewcommand{\subsubsection}{%
-  \@startsection{subsubsection}{3}{0pt}{12pt}{6pt}{\reset@font\itshape}
+  \@startsection{subsubsection}{3}{0pt}{12pt}{6pt}{\reset@font\itshape}%
 } 
 
 \renewcommand{\paragraph}{%
-  \@startsection{paragraph}{4}{0pt}{12pt}{6pt}{\reset@font} 
+  \@startsection{paragraph}{4}{0pt}{12pt}{6pt}{\reset@font}%
 }
 
 \renewcommand{\subparagraph}{%
-  \@startsection{subparagraph}{5}{0pt}{1ex}{-1em}{\reset@font\bfseries}
+  \@startsection{subparagraph}{5}{0pt}{1ex}{-1em}{\reset@font\bfseries}%
 }
 
 %==============================================================================
@@ -1081,6 +1081,28 @@ Versão: \currversion^^J
   \patchcmd\hline{\hrule\@height\arrayrulewidth}
     {\tagmcbegin{artifact}\hrule\@height\arrayrulewidth\tagmcend}{}
     {\ClassWarningNoLine{texifsap}{\string\hline\space n\string~ao marcado}}
+  % --- figura sem texto alternativo: aviso claro (o LaTeX usaria o nome
+  % do arquivo como descrição, o que não ajuda quem usa leitor de tela)
+  \ExplSyntaxOn
+  \msg_if_exist:nnT { tag } { alt-text-missing }
+    {
+      \msg_set:nnn { tag } { alt-text-missing }
+        {
+          FIGURA~SEM~TEXTO~ALTERNATIVO~('#1').\\
+          Acrescente~alt=\iow_char:N\{descrição~da~figura\iow_char:N\}~ao~\iow_char:N\\includegraphics,~
+          ou~o~leitor~de~tela~vai~ler~apenas~o~nome~do~arquivo.\\
+          Veja~instruções/como_tornar_o_tcc_acessivel.txt.
+        }
+    }
+  \ExplSyntaxOff
+  % --- Verbatim (fancyvrb) logo após a legenda: mesmo espaço do PDF comum
+  % (o \addvspace do Verbatim absorveria o espaço final da legenda)
+  \newif\ifei@aftercap
+  \AddToHook{env/Verbatim/before}
+    {\ifei@aftercap\ifvmode\vskip\p@\nobreak\fi\global\ei@aftercapfalse\fi}
+  \AddToHook{env/quadro/end}{\global\ei@aftercapfalse}
+  \AddToHook{env/figure/end}{\global\ei@aftercapfalse}
+  \AddToHook{env/table/end}{\global\ei@aftercapfalse}
   \protected\def\ei@vline{\tagmcbegin{artifact}\vline\tagmcend}
   \def\@arrayrule{\@addtopreamble\ei@vline}
   % --- idioma dos trechos: texto em outro idioma (Abstract, ou
@@ -1194,7 +1216,7 @@ Versão: \currversion^^J
       \strut\space\tagmcbegin{artifact}\textendash\tagmcend\space
       \UseTaggingSocket{para/begin}#2\strut\par
       \UseTaggingSocket{caption/end}%
-      \vskip1\p@}% 2 pt menos a profundidade extra do \strut
+      \vskip1\p@\global\ei@aftercaptrue}% 2 pt menos a profundidade extra do \strut
   }
   % --- citação longa (quote): com a marcação, vira um bloco do latex-lab;
   % mesmas medidas da classe (recuo de 4 cm, 10 pt, espaço simples, 12 pt

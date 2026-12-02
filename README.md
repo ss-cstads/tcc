@@ -49,8 +49,8 @@ As orientações do que um bom memorial deve conter estão nos comentários do m
 
 O TCC e o memorial devem ser **documentos acessíveis**, que possam ser lidos por pessoas com deficiência, inclusive por quem usa leitores de tela (Lei nº 13.146/2015 – Lei Brasileira de Inclusão; Política de Inclusão e Acessibilidade do IFSul). Os modelos já trazem exemplos e orientações:
 
-- **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `exemplo-tcc.tex`); no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
-- **Texto é texto**: nada de código, tabelas, quadros, fórmulas ou textos inseridos como imagem.
+- **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `exemplo-tcc.tex`); se faltar, a compilação avisa "FIGURA SEM TEXTO ALTERNATIVO"; no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
+- **Texto é texto**: nada de código, tabelas, quadros, fórmulas ou textos inseridos como imagem. Fórmulas com `equation` (LaTeX) ou *Inserir > Equação* (Word); código com o ambiente `Verbatim` do pacote `fancyvrb` (os pacotes `listings` e `minted` ainda não funcionam com o PDF acessível). Há exemplos de fórmula e de código na Metodologia do modelo.
 - **Tabelas e quadros com linha de cabeçalho**, sem mesclagens desnecessárias. No LaTeX, a classe marca a primeira linha como cabeçalho no PDF; para outro caso, use `\linhasdecabecalho{...}`.
 - **Figuras em PDF com textos convertidos em curvas** (ou com textos LaTeX), e trechos longos em outro idioma em `otherlanguage` — o Abstract já é marcado como inglês.
 - **Informação que não depende só de cor**, bom contraste e **links descritivos**.
