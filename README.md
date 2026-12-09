@@ -47,7 +47,7 @@ As orientações do que um bom memorial deve conter estão nos comentários do m
 
 ## ♿ Acessibilidade do documento
 
-O TCC e o memorial devem ser **documentos acessíveis**, que possam ser lidos por pessoas com deficiência, inclusive por quem usa leitores de tela (Lei nº 13.146/2015 – Lei Brasileira de Inclusão; Política de Inclusão e Acessibilidade do IFSul). Os modelos já trazem exemplos e orientações:
+O TCC deve ser um **documento acessível**, que possa ser lido por pessoas com deficiência, inclusive por quem usa leitores de tela (Lei nº 13.146/2015 – Lei Brasileira de Inclusão; Política de Inclusão e Acessibilidade do IFSul). O memorial descritivo não precisa atender a essas exigências (o modelo dele gera o PDF marcado automaticamente, sem esforço extra). Os modelos já trazem exemplos e orientações:
 
 - **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `exemplo-tcc.tex`); se faltar, a compilação avisa "FIGURA SEM TEXTO ALTERNATIVO"; no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
 - **Texto é texto**: nada de código, tabelas, quadros, fórmulas ou textos inseridos como imagem. Fórmulas com `equation` (LaTeX) ou *Inserir > Equação* (Word); código com o ambiente `Verbatim` do pacote `fancyvrb` (os pacotes `listings` e `minted` ainda não funcionam com o PDF acessível). Há exemplos de fórmula e de código na Metodologia do modelo.
@@ -132,7 +132,7 @@ Documentos explicativos com orientações sobre funcionalidades específicas e f
   Requisitos, documentos e etapas da solicitação de aproveitamento do TCC.
 
 - **`como_tornar_o_tcc_acessivel.txt`**  
-  Como tornar o TCC e o memorial acessíveis (texto alternativo, tabelas, metadados), com checklist.
+  Como tornar o TCC acessível (texto alternativo, tabelas, metadados), com checklist.
 
 - **`checklist_acessibilidade_orientador_banca.txt`**  
   Conferência rápida da acessibilidade do trabalho, para orientadores e bancas.

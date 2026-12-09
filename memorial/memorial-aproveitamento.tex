@@ -1,7 +1,9 @@
 %==============================================================================
-% PDF ACESSÍVEL: a linha \DocumentMetadata abaixo gera um PDF marcado
+% PDF MARCADO: a linha \DocumentMetadata abaixo gera um PDF marcado
 % (PDF/UA-2), legível por leitores de tela, com a mesma aparência do PDF
-% comum. Ela deve ser a PRIMEIRA linha do arquivo, antes do \documentclass.
+% comum. O memorial NÃO precisa atender às exigências de acessibilidade do
+% TCC, mas a marcação é automática e não dá trabalho: mantenha a linha.
+% Ela deve ser a PRIMEIRA linha do arquivo, antes do \documentclass.
 % O sistema LaTeX do Curso (latex.projetos.sapucaia.ifsul.edu.br) já tem
 % suporte a ela. Se você compilar no seu computador e aparecer o erro
 % "No support files for \DocumentMetadata found", seu TeX Live está
@@ -113,13 +115,6 @@
 % Pessoa do discurso: 1ª pessoa ("atuei") ou 3ª ("o autor atuou") são
 % aceitas; apenas não as misture.
 %==============================================================================
-
-%ACESSIBILIDADE DO DOCUMENTO: o memorial deve ser acessível a leitores
-%com deficiência, inclusive a quem usa leitores de tela (Lei nº
-%13.146/2015). Se incluir figuras, dê a cada uma um texto alternativo na
-%chave alt do \includegraphics (exemplo em tcc/exemplo-tcc.tex); mantenha
-%a linha de cabeçalho dos quadros; não insira código, tabelas ou texto como
-%imagem. Detalhes em instruções/como_tornar_o_tcc_acessivel.txt.
 
 %ATENÇÃO — PLÁGIO E INTELIGÊNCIA ARTIFICIAL (Regulamento do TCC, art. 35):
 %plágio total ou parcial ANULA o TCC e reprova o acadêmico. O uso de inteligência artificial na autoria intelectual do trabalho é considerado plágio; o uso de IA generativa na escrita e/ou revisão deve ser declarado explicitamente no trabalho, com as ferramentas e onde foram empregadas. Escreva o texto com suas próprias palavras e cite e
@@ -554,9 +549,9 @@ nenhuma ferramenta tenha sido utilizada, declare-o expressamente.
 %==============================================================================
 \anexos
 
-%ACESSIBILIDADE: sempre que possível, anexe o PDF original do documento
-%(a CTPS Digital e as cartas assinadas digitalmente geram PDF com texto),
-%e não uma foto ou digitalização, que um leitor de tela não consegue ler.
+%Sempre que possível, anexe o PDF original do documento (a CTPS Digital e
+%as cartas assinadas digitalmente geram PDF com texto), mais legível que
+%uma foto ou digitalização.
 %Cada anexo recebe a cópia digitalizada de um documento comprobatório
 %previsto no Regulamento do TCC (art. 50, IV) ou no PPC (seção 3.8.12).
 %Substitua o texto de cada anexo pelo documento real e remova os anexos

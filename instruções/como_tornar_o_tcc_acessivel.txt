@@ -1,4 +1,4 @@
-COMO TORNAR O TCC (E O MEMORIAL) ACESSÍVEL
+COMO TORNAR O TCC ACESSÍVEL
 
 O trabalho deve poder ser lido por pessoas com deficiência, inclusive por
 quem usa leitores de tela (programas que leem o conteúdo em voz alta), como
@@ -91,8 +91,8 @@ por leitor de tela nem encontrada em buscas.
     acessível e geram erro de marcação. No Word, digite o código em um
     quadro de uma célula, com fonte Courier New.
 
-Nos anexos, prefira o PDF original do documento (a CTPS Digital e os
-documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
+Nos anexos, prefira o PDF original do documento (documentos gerados ou
+assinados digitalmente já têm texto) a uma foto ou digitalização.
 
 
 3. TABELAS E QUADROS
