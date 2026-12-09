@@ -140,8 +140,17 @@ documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
 
 6. GERAR E VERIFICAR O PDF
 
-  - Word: Arquivo > Salvar como > PDF > Opções > marque "Marcas de estrutura
-    do documento para acessibilidade". Antes, use Revisão > Verificar
+  - Word: Arquivo > Salvar como > PDF > Opções > marque:
+      * "Marcas de estrutura do documento para acessibilidade" (o leitor de
+        tela reconhece títulos, listas, tabelas e o texto alternativo);
+      * "Criar indicadores usando: Títulos" (marcadores do PDF, para navegar
+        pelos capítulos e seções);
+      * "Compatível com ISO 19005-1 (PDF/A)" (embute todas as fontes e grava
+        os metadados; o PDF fica adequado para arquivamento no repositório).
+    Mesmo assim, o PDF exportado pelo Word 2013 não atinge o PDF/UA: a
+    exportação deixa os links sem descrição e os cabeçalhos de tabela sem
+    escopo. Para um PDF totalmente acessível, use o modelo LaTeX.
+    Antes de exportar, use Revisão > Verificar
     Acessibilidade (no Word 2010 e 2013: Arquivo > Informações >
     Verificando Problemas > Verificar Acessibilidade) e corrija os erros e
     avisos apontados. Duas mensagens comuns:

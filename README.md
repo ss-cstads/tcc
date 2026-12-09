@@ -55,7 +55,7 @@ O TCC e o memorial devem ser **documentos acessíveis**, que possam ser lidos po
 - **Figuras em PDF feitas em outros programas sem fontes "quebradas"**: veja [abaixo](#figuras-em-pdf-feitas-em-outros-programas) como verificar e corrigir.
 - **Trechos longos em outro idioma** em `otherlanguage`; o Abstract já é marcado como inglês.
 - **Informação que não depende só de cor**, bom contraste e **links descritivos**.
-- **Títulos, legendas, idioma e metadados**: use os títulos e as legendas do modelo. No LaTeX, a classe preenche automaticamente o título, a autoria e o idioma do PDF; no Word, preencha o título em *Arquivo > Informações > Propriedades* e gere o PDF com *Marcas de estrutura do documento para acessibilidade*.
+- **Títulos, legendas, idioma e metadados**: use os títulos e as legendas do modelo. No LaTeX, a classe preenche automaticamente o título, a autoria e o idioma do PDF; no Word, preencha o título em *Arquivo > Informações > Propriedades* e gere o PDF marcando, em *Opções*, *Marcas de estrutura do documento para acessibilidade*, *Criar indicadores usando: Títulos* e *Compatível com ISO 19005-1 (PDF/A)*.
 - **PDF acessível (marcado)**: os modelos LaTeX começam com a linha `\DocumentMetadata{...}`, que gera um PDF marcado (PDF/UA-2), legível por leitores de tela, com a mesma formatação do PDF comum. Não remova essa linha. O sistema LaTeX do Curso já tem suporte; no seu computador, é preciso um LaTeX atualizado (veja `instruções/como_compilar_latex_localmente.txt`).
 
 ### Figuras em PDF feitas em outros programas
@@ -103,7 +103,7 @@ O passo a passo e um checklist estão em `instruções/como_tornar_o_tcc_acessiv
 - os pacotes `listings` e `minted` ainda não são compatíveis com o PDF marcado (use `Verbatim`, do `fancyvrb`);
 - no pdfLaTeX, as fórmulas são marcadas como fórmula, mas sem MathML: o leitor de tela lê os símbolos em sequência (numerador e denominador de uma fração saem emendados), por isso explique cada fórmula em palavras no texto;
 - figuras em PDF exportadas de outros programas podem conter fontes sem mapeamento de caracteres, o que reprova o PDF na validação; nesse caso, converta os textos em curvas (veja [Figuras em PDF feitas em outros programas](#figuras-em-pdf-feitas-em-outros-programas));
-- o modelo Word do TCC foi verificado com o Verificador de Acessibilidade do Word 2013, sem erros nem avisos (restam só as dicas genéricas de ordem de leitura das tabelas); o modelo Word ainda não foi validado com o PAC.
+- o modelo Word do TCC foi verificado com o Verificador de Acessibilidade do Word 2013, sem erros nem avisos (restam só as dicas genéricas de ordem de leitura das tabelas). O PDF exportado pelo Word 2013, com as opções indicadas no guia, atende ao PDF/A-1b, mas não ao PDF/UA, por limitações da exportação do Word (links sem descrição, cabeçalhos de tabela sem escopo, estrutura do sumário); para um PDF totalmente acessível, use o modelo LaTeX.
 
 **Contato:** problemas de acessibilidade nos modelos podem ser relatados nas *issues* deste repositório.
 
