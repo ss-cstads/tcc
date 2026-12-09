@@ -103,7 +103,7 @@ O passo a passo e um checklist estão em `instruções/como_tornar_o_tcc_acessiv
 - os pacotes `listings` e `minted` ainda não são compatíveis com o PDF marcado (use `Verbatim`, do `fancyvrb`);
 - no pdfLaTeX, as fórmulas são marcadas como fórmula, mas sem MathML: o leitor de tela lê os símbolos em sequência (numerador e denominador de uma fração saem emendados), por isso explique cada fórmula em palavras no texto;
 - figuras em PDF exportadas de outros programas podem conter fontes sem mapeamento de caracteres, o que reprova o PDF na validação; nesse caso, converta os textos em curvas (veja [Figuras em PDF feitas em outros programas](#figuras-em-pdf-feitas-em-outros-programas));
-- o modelo Word do TCC foi verificado com o Verificador de Acessibilidade do Word 2013, sem erros nem avisos (restam só as dicas genéricas de ordem de leitura das tabelas). O PDF exportado pelo Word 2013, com as opções indicadas no guia, atende ao PDF/A-1b, mas não ao PDF/UA, por limitações da exportação do Word (links sem descrição, cabeçalhos de tabela sem escopo, estrutura do sumário); para um PDF totalmente acessível, use o modelo LaTeX.
+- o modelo Word do TCC foi verificado com o Verificador de Acessibilidade do Word 2013 e do Word na Web (Microsoft 365), sem erros nem avisos (restam só as dicas genéricas de ordem de leitura das tabelas). O PDF exportado pelo Word não atinge o PDF/UA por limitações da exportação: pelo Word na Web, que dá o melhor resultado, faltam a descrição dos links e o escopo dos cabeçalhos de tabela; pelo Word 2013, mesmo com as opções indicadas no guia, há mais pendências. Para um PDF totalmente acessível, use o modelo LaTeX.
 
 **Contato:** problemas de acessibilidade nos modelos podem ser relatados nas *issues* deste repositório.
 

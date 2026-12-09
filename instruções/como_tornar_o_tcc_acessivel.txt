@@ -143,6 +143,10 @@ documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
   - Word: antes de gerar o PDF final, apague as orientações do modelo
     (Revisão > Excluir > Excluir Todos os Comentários): mesmo baixado "sem
     comentários", o PDF guarda marcas de onde eles estavam.
+    Quando possível, gere o PDF pelo Word na Web ou pelo Microsoft 365
+    (Arquivo > Salvar como > Baixar como PDF, sem comentários): nos testes
+    do modelo, é o que produz o PDF mais acessível.
+    No Word de computador mais antigo (ex.: 2013):
     Arquivo > Salvar como > PDF > Opções > marque:
       * "Marcas de estrutura do documento para acessibilidade" (o leitor de
         tela reconhece títulos, listas, tabelas e o texto alternativo);
@@ -150,9 +154,10 @@ documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
         pelos capítulos e seções);
       * "Compatível com ISO 19005-1 (PDF/A)" (embute todas as fontes e grava
         os metadados; o PDF fica adequado para arquivamento no repositório).
-    Mesmo assim, o PDF exportado pelo Word 2013 não atinge o PDF/UA: a
+    Em nenhuma versão o PDF exportado pelo Word atinge o PDF/UA: a
     exportação deixa os links sem descrição e os cabeçalhos de tabela sem
-    escopo. Para um PDF totalmente acessível, use o modelo LaTeX.
+    escopo (no Word 2013, há ainda outras pendências). Para um PDF
+    totalmente acessível, use o modelo LaTeX.
     Antes de exportar, use Revisão > Verificar
     Acessibilidade (no Word 2010 e 2013: Arquivo > Informações >
     Verificando Problemas > Verificar Acessibilidade) e corrija os erros e
