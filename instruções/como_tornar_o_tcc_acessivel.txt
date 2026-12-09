@@ -140,7 +140,10 @@ documentos assinados digitalmente já têm texto) a uma foto ou digitalização.
 
 6. GERAR E VERIFICAR O PDF
 
-  - Word: Arquivo > Salvar como > PDF > Opções > marque:
+  - Word: antes de gerar o PDF final, apague as orientações do modelo
+    (Revisão > Excluir > Excluir Todos os Comentários): mesmo baixado "sem
+    comentários", o PDF guarda marcas de onde eles estavam.
+    Arquivo > Salvar como > PDF > Opções > marque:
       * "Marcas de estrutura do documento para acessibilidade" (o leitor de
         tela reconhece títulos, listas, tabelas e o texto alternativo);
       * "Criar indicadores usando: Títulos" (marcadores do PDF, para navegar
