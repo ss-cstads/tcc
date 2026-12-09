@@ -172,6 +172,15 @@ assinados digitalmente já têm texto) a uma foto ou digitalização.
       * Aviso "Caracteres em branco repetidos": não use vários espaços para
         alinhar ou recuar texto. Em trechos de código, faça o recuo com a
         tecla Tab (uma tabulação por nível).
+  - LibreOffice Writer (quem usa Linux, abrindo o .docx do modelo): use
+    Ferramentas > Verificar acessibilidade. Cada EQUAÇÃO precisa de uma
+    descrição (o Word não exige): botão direito na equação > Descrição…,
+    e descreva a fórmula em palavras. Para o PDF: Arquivo > Exportar como >
+    Exportar como PDF, aba Geral: marque "Acessibilidade universal
+    (PDF/UA)" e "Exportar marcadores", e desmarque "Exportar comentários".
+    Nos testes do modelo, é o único caminho a partir do .docx que gera um
+    PDF conforme ao PDF/UA (validado com o veraPDF), desde que cada
+    equação tenha a sua descrição.
   - LaTeX: os modelos já geram PDF marcado (PDF/UA-2) automaticamente,
     graças à linha \DocumentMetadata{...} no início do .tex — NÃO a remova.
     A classe texifsap foi adaptada para que o PDF marcado tenha exatamente
