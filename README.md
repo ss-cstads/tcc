@@ -124,7 +124,7 @@ Documentos explicativos com orientações sobre funcionalidades específicas e f
   Orientações para utilização de *apud* e citações em notas de rodapé.
 
 - **`como_incluir_ficha_catalografica.txt`**  
-  Instruções para inclusão da ficha catalográfica em PDF no documento LaTeX.
+  Ficha catalográfica: no momento não é exigida pelo Curso (desativada nos modelos); instruções para uso futuro.
 
 - **`como_incluir_lista_de_quadros.txt`**  
   Procedimentos para criação e inclusão da lista de quadros.

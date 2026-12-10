@@ -1,3 +1,10 @@
+ATENÇÃO: NO MOMENTO, O CURSO NÃO EXIGE A FICHA CATALOGRÁFICA. Nos
+modelos, ela está desativada (no LaTeX, a linha %\fichacatalografica do
+tcc/main.tex está comentada; no Word, o tcc/template-tcc.docx não tem a
+página). As instruções abaixo ficam para uso futuro, caso ela venha a
+ser exigida.
+
+
 O QUE É A FICHA CATALOGRÁFICA?
 
 É um pequeno quadro padronizado com os dados bibliográficos do seu
@@ -48,6 +55,16 @@ funcionando.)
 
 Não use \includepdf diretamente: a página entraria na contagem e todos
 os números de página ficariam uma unidade acima do correto.
+
+NO WORD (tcc/template-tcc.docx)
+
+1) Clique no final da folha de rosto (depois do ano) e insira uma quebra
+   de seção: Layout > Quebras > Quebras de Seção > Próxima Página.
+2) Na nova página (verso da folha de rosto), insira a ficha recebida da
+   Biblioteca (Inserir > Imagens, ou cole a página do PDF).
+3) Confira a numeração: a folha de aprovação deve continuar sendo a
+   folha 2. Se não for, clique na folha de aprovação e use Inserir >
+   Número de Página > Formatar Números de Página > Iniciar em: 2.
 
 OBSERVAÇÕES
 
