@@ -176,7 +176,7 @@ conclusion.
 
 %==============================================================================
 % PARTE TEXTUAL — organização recomendada do TCC para pesquisas na área
-% de computação (alinhada ao guia exemplo-tcc.docx):
+% de computação (alinhada ao guia template-tcc.docx):
 %   1 Introdução (com Objetivo Geral e Objetivos Específicos)
 %   2 Fundamentação Teórica
 %   3 Trabalhos Relacionados
@@ -411,7 +411,7 @@ relacionados e este trabalho.
 \end{flushleft}
 \end{quadro}
 
-\chapter{Metodologia}
+\chapter{Metodologia}\label{cap:metodologia}
 
 %GUIA: apresente o conjunto de métodos e técnicas utilizados para a
 %realização da pesquisa: a classificação do tipo de pesquisa, a
@@ -480,6 +480,14 @@ def acuracia(vp, vn, fp, fn):
 {\small Fonte: Elaboração própria.}
 \end{flushleft}
 \end{quadro}
+
+%OBRIGATÓRIO: cite o Apêndice A (Declaração de uso de inteligência
+%artificial), que todo TCC deve ter, mesmo sem uso de IA. Por ser o primeiro
+%apêndice citado no texto, ele recebe a letra A (NBR 14724).
+A declaração sobre o uso de ferramentas de inteligência artificial na
+elaboração deste trabalho está no Apêndice~\ref{apx:ia}, conforme o Regulamento
+do TCC e as Portarias nº 2.664~\citep{CNPq:2026} e
+nº 3.004~\citep{CNPq:2026b} do CNPq.
 
 %VARIANTE PARA TRABALHOS DE DESENVOLVIMENTO DE UM SISTEMA (Regulamento do
 %TCC, art. 5º, natureza IV): descomente o capítulo abaixo. Ele apresenta
@@ -587,50 +595,6 @@ trabalho, reconheça as limitações do método e da solução e proponha, ao
 final, trabalhos futuros que deem continuidade à pesquisa. Não apresente
 neste capítulo dados ou informações que não tenham aparecido antes.
 
-\section{Declaração sobre uso de Inteligência Artificial}
-
-%GUIA: o Regulamento do TCC (art. 35, parágrafo único) OBRIGA a declarar
-%o uso de IA generativa na escrita e/ou revisão, listando as ferramentas
-%e onde foram empregadas; o uso de IA na AUTORIA INTELECTUAL do trabalho
-%é considerado plágio e anula o TCC. Além disso, o Curso adota como REGRA
-%para o TCC as Portarias do CNPq nº 2.664/2026 (Política de Integridade
-%na Atividade Científica) e nº 3.004/2026 (diretrizes para o uso de IA
-%na pesquisa), originalmente dirigidas à pesquisa apoiada pelo CNPq:
-% - declare o uso em TODAS as fases (concepção, levantamento
-%   bibliográfico, coleta e análise de dados, geração ou correção de
-%   código, redação, revisão), com a ferramenta e a versão (quando
-%   disponível), a fase, a finalidade específica e onde foi empregada;
-% - se o trabalho TREINOU modelos de IA preditiva (classificação,
-%   agrupamento, árvores de decisão, redes neurais etc.), declare-o
-%   também (Portaria 3.004, art. 9º) e descreva-os na Metodologia;
-% - você responde por TODO o conteúdo produzido com IA, inclusive
-%   afirmações, citações, referências, dados e código: confira cada
-%   referência na fonte original (ferramentas de IA inventam
-%   referências). Essa verificação não pode ser delegada à IA (art. 6º);
-% - NÃO insira em ferramentas de IA dados pessoais sem anonimizá-los
-%   (LGPD), nem informações sigilosas da organização estudada ou de
-%   terceiros: planos gratuitos podem usar o que você digita para
-%   treinar modelos (arts. 5º a 7º).
-%Veja instruções/como_declarar_uso_de_ia.txt.
-
-Declare aqui, de forma transparente, o uso de ferramentas de
-inteligência artificial generativa em todas as fases do trabalho,
-conforme o Regulamento do TCC e as Portarias nº 2.664~\citep{CNPq:2026}
-e nº 3.004~\citep{CNPq:2026b} do CNPq. Para cada uso, especifique:
-(i)~a ferramenta e a sua versão, quando disponível; (ii)~a fase do
-trabalho em que foi utilizada; (iii)~a finalidade específica do uso; e
-(iv)~onde foi empregada (textos, tabelas, gráficos, códigos, citações
-etc.). Se o trabalho envolveu o treinamento de modelos de inteligência
-artificial preditiva, declare-o também. Caso nenhuma ferramenta tenha
-sido utilizada, declare-o expressamente.
-
-Exemplo de declaração: ``durante a elaboração deste trabalho, o autor
-utilizou a ferramenta X (versão Y), na fase de redação, com a finalidade
-de revisão gramatical e de estilo dos Capítulos 1 e 2. Após o uso, todo
-o conteúdo foi revisado e validado pelo autor, inclusive as citações e
-as referências, e o autor assume integral responsabilidade pelo
-conteúdo final do trabalho''.
-
 %EXEMPLOS DE TIPOS DE REFERÊNCIA (NBR 6023:2025) — o \nocite abaixo faz
 %as entradas de demonstração aparecerem na lista de Referências SEM
 %serem citadas no texto, apenas para você conferir a formatação de cada
@@ -708,6 +672,168 @@ conteúdo final do trabalho''.
 %normalmente e a lista de referências dessas obras é gerada
 %automaticamente ao final do próprio apêndice.
 \apendices
+
+%==============================================================================
+%APÊNDICE OBRIGATÓRIO: DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+%O Regulamento do TCC (art. 35, parágrafo único) OBRIGA a declarar o uso de
+%IA generativa na escrita e/ou revisão, listando as ferramentas e onde
+%foram empregadas; o uso de IA na AUTORIA INTELECTUAL do trabalho é
+%considerado plágio e anula o TCC. O Curso adota como REGRA as Portarias
+%do CNPq nº 2.664/2026 (Política de Integridade na Atividade Científica)
+%e nº 3.004/2026 (diretrizes para o uso de IA na pesquisa).
+%A declaração é OBRIGATÓRIA em todo TCC. O modelo traz DUAS versões:
+%  - APÊNDICE A: declaração de USO de IA (este, com todas as seções);
+%  - APÊNDICE B: declaração de NÃO USO de IA (logo a seguir).
+%MANTENHA APENAS UMA DELAS e apague a outra. A que ficar será o APÊNDICE A
+%(o primeiro citado no texto, na Metodologia) e deve ter o rótulo
+%\label{apx:ia}, usado na citação da Metodologia.
+%Os trechos iniciados por "Este é um exemplo de..." e o Quadro de usos
+%mostram como preencher: substitua-os pelo seu caso e apague as frases
+%que os identificam como exemplo.
+%Veja instruções/como_declarar_uso_de_ia.txt.
+%==============================================================================
+\chapter{Declaração de uso de inteligência artificial}\label{apx:ia}
+
+Este apêndice declara o uso de ferramentas de inteligência artificial (IA)
+na elaboração deste trabalho, conforme o Regulamento do TCC e as
+Portarias nº 2.664 e nº 3.004 do CNPq, adotadas pelo Curso.
+
+\section*{Ferramentas de inteligência artificial generativa}
+
+%GUIA (Portaria 3.004, art. 4º): uma linha do quadro para CADA uso, em
+%TODAS as fases do trabalho (concepção, levantamento bibliográfico,
+%coleta e análise de dados, geração ou correção de código, redação,
+%revisão), com a ferramenta e a versão (quando disponível), o período, a
+%fase, a finalidade específica e onde foi empregada (capítulo, seção,
+%código). Seja específico: "revisão gramatical do Capítulo 2", e não
+%"auxílio na escrita".
+As ferramentas de IA generativa utilizadas, com o período, a fase do
+trabalho, a finalidade e o ponto do trabalho em que foram empregadas,
+estão listadas no Quadro~\ref{quadro-ia}. Este é um exemplo de
+preenchimento do quadro, com usos fictícios.
+
+\begin{quadro}[htbp]
+\caption{Usos de ferramentas de inteligência artificial generativa neste trabalho}
+\label{quadro-ia}
+%(>{\raggedright\arraybackslash}: células alinhadas à esquerda, sem
+%hifenizar palavras para justificar colunas estreitas)
+\centering\begin{tabular}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
+\hline
+\textbf{Ferramenta e versão} & \textbf{Período} & \textbf{Fase do trabalho} & \textbf{Finalidade específica} & \textbf{Onde foi empregada}\\
+\hline
+{\small ChatGPT, modelo GPT-5 (OpenAI)} & {\small mar. a jun. 2026} & {\small Redação e revisão} & {\small Revisão gramatical e de estilo de textos redigidos pelo autor} & {\small Capítulos 1 e 2}\\
+\hline
+{\small ChatGPT, modelo GPT-5 (OpenAI)} & {\small jun. 2026} & {\small Redação} & {\small Revisão da tradução do resumo para a língua inglesa} & {\small Abstract}\\
+\hline
+{\small GitHub Copilot, versão X.Y} & {\small abr. a maio 2026} & {\small Desenvolvimento} & {\small Correção de trechos de código, revisados e testados pelo autor} & {\small Função de cálculo da acurácia (Quadro~\ref{quadro-codigo})}\\
+\hline
+\end{tabular}
+\begin{flushleft}
+{\small Fonte: Elaboração própria.}
+\end{flushleft}
+\end{quadro}
+
+\section*{Inteligência artificial preditiva (treinamento de modelos)}
+
+%GUIA (Portaria 3.004, art. 9º): se o trabalho TREINOU modelos de
+%aprendizado de máquina (classificação, agrupamento, árvores de decisão,
+%redes neurais, análise bayesiana etc.), declare aqui, como no exemplo
+%abaixo: a técnica ou o modelo, a biblioteca e a versão, o capítulo ou a
+%seção da Metodologia em que estão descritos e quem realizou o treinamento.
+%NÃO repita aqui os detalhes do método (dados, divisão treino/teste,
+%parâmetros, métricas): eles ficam na Metodologia.
+%SE O TRABALHO NÃO TREINOU MODELOS, substitua o exemplo por: "Não se
+%aplica: este trabalho não envolveu o treinamento de modelos de
+%inteligência artificial preditiva."
+Este é um exemplo de declaração de treinamento de modelos: foram
+treinados dois modelos de classificação, uma árvore de decisão e
+uma rede neural do tipo perceptron multicamadas, com a biblioteca
+scikit-learn, versão 1.6, conforme descrito no
+Capítulo~\ref{cap:metodologia}. O treinamento, a escolha dos parâmetros
+e a avaliação dos modelos foram realizados pelo autor, sem uso de IA
+generativa.
+
+\section*{Verificação do conteúdo}
+
+%GUIA (Portaria 3.004, art. 6º): você responde por TODO o conteúdo
+%produzido com auxílio de IA, inclusive afirmações, citações,
+%referências, dados e código, e essa verificação não pode ser delegada à
+%própria IA. Descreva COMO verificou: ferramentas de IA inventam autores,
+%títulos e DOIs, então confira cada referência na fonte original.
+Este é um exemplo de descrição da verificação: todo o conteúdo sugerido
+pelas ferramentas foi revisado e validado pelo autor: as citações e as referências foram conferidas nas fontes
+originais, e os trechos de código foram executados e testados. Nenhum
+dado, análise, interpretação ou conclusão deste trabalho foi gerado
+pelas ferramentas.
+
+\section*{Dados pessoais e informações sigilosas}
+
+%GUIA (Portaria 3.004, arts. 5º a 7º): não insira em ferramentas de IA
+%dados pessoais sem anonimizá-los (LGPD), nem informações sigilosas da
+%organização estudada ou de terceiros. Informe também o tipo de conta
+%usado: planos gratuitos podem usar o que você digita para treinar
+%modelos. Se anonimizou dados antes de usá-los, descreva como.
+Este é um exemplo de declaração sobre dados: não foram inseridos nas
+ferramentas dados pessoais nem informações sigilosas ou de acesso restrito da organização estudada ou de terceiros.
+As ferramentas foram utilizadas em conta pessoal, no plano gratuito.
+
+\section*{Registro das instruções (prompts) utilizadas}
+
+%GUIA: OBRIGATÓRIO sempre que a IA foi usada para algo além do tratamento
+%puramente textual (revisão gramatical, ortográfica e de estilo, e
+%tradução): por exemplo, geração ou correção de código, análise de
+%dados, levantamento bibliográfico, sumarização de textos, estruturação
+%de tabelas ou do trabalho. Registre as instruções principais de cada um
+%desses usos, como foram digitadas. Guarde o histórico das conversas:
+%a banca pode solicitá-lo.
+Este é um exemplo de registro das instruções: as instruções principais
+dos usos que vão além do tratamento textual foram as seguintes:
+\begin{itemize}
+\item correção de código: ``a função em Python a seguir deveria
+  calcular a acurácia a partir de VP, VN, FP e FN, mas retorna valores
+  errados; aponte o erro e explique a correção''.
+\end{itemize}
+Os demais usos (revisão gramatical e de estilo e revisão da tradução)
+são puramente textuais e dispensam o registro das instruções.
+
+\section*{Declaração de responsabilidade}
+
+%GUIA: mantenha esta declaração em qualquer caso. Não é preciso local,
+%data, nome nem assinatura: eles já constam no próprio trabalho. Em
+%trabalho em dupla, use "Declaramos ... assumimos".
+Declaro que as informações deste apêndice são verdadeiras e completas,
+que o uso de ferramentas de inteligência artificial se limitou ao
+declarado e que assumo integral responsabilidade pelo conteúdo, pela
+exatidão das informações e pela autoria intelectual deste trabalho.
+
+%==============================================================================
+%APÊNDICE OBRIGATÓRIO (VERSÃO PARA QUEM NÃO USOU IA): use ESTA declaração
+%no lugar da anterior se nenhuma ferramenta de inteligência artificial foi
+%usada em nenhuma fase do trabalho. Apague o apêndice anterior e troque o
+%rótulo abaixo por \label{apx:ia}, usado na citação da Metodologia.
+%ATENÇÃO: corretores, revisores e tradutores com IA generativa (ex.:
+%Copilot no Word, Gemini, Grammarly, tradutores automáticos) e assistentes
+%de código contam como USO de IA. O corretor ortográfico tradicional do
+%editor de texto não conta.
+%==============================================================================
+\chapter{Declaração de não uso de inteligência artificial}\label{apx:ia-nao}
+
+Este apêndice declara o não uso de ferramentas de inteligência
+artificial (IA) na elaboração deste trabalho, conforme o Regulamento do
+TCC e as Portarias nº 2.664 e nº 3.004 do CNPq, adotadas pelo Curso.
+
+Declaro que não utilizei ferramentas de inteligência artificial
+generativa nem de inteligência artificial preditiva em nenhuma fase da
+elaboração deste trabalho, incluindo a concepção, o levantamento
+bibliográfico, a coleta e a análise de dados, o desenvolvimento de
+código, a redação, a revisão e a tradução.
+
+\section*{Declaração de responsabilidade}
+
+Declaro que as informações deste apêndice são verdadeiras e completas e
+que assumo integral responsabilidade pelo conteúdo, pela exatidão das
+informações e pela autoria intelectual deste trabalho.
+
 \chapter{Título do apêndice}
 
 \begin{referenciasapendice}

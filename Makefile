@@ -1,7 +1,7 @@
 # Compila os documentos usando a classe, o .bst e o .bib que ficam na raiz
 # do projeto (por isso as variaveis *INPUTS abaixo).
 #   make           -> TCC e memorial
-#   make tcc       -> tcc/exemplo-tcc.pdf
+#   make tcc       -> tcc/main.pdf
 #   make memorial  -> memorial/memorial-aproveitamento.pdf
 #   make clean     -> remove os arquivos auxiliares (os PDFs sao mantidos)
 #   make validar   -> valida os PDFs como PDF/UA-2 (acessibilidade) com o
@@ -29,7 +29,7 @@ endef
 all: tcc memorial
 
 tcc:
-	$(call compila,tcc,exemplo-tcc)
+	$(call compila,tcc,main)
 
 memorial:
 	$(call compila,memorial,memorial-aproveitamento)
@@ -42,7 +42,7 @@ clean:
 	@echo ---------------------------------------------------
 	@echo Directories cleaned
 
-PDFS = tcc/exemplo-tcc.pdf memorial/memorial-aproveitamento.pdf
+PDFS = tcc/main.pdf memorial/memorial-aproveitamento.pdf
 
 validar:
 	@if command -v verapdf >/dev/null 2>&1; then \

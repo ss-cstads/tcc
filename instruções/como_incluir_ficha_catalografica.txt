@@ -25,7 +25,7 @@ definido pela banca, de no máximo 10 dias após a apresentação oral
 COMO INCLUIR NO TEMPLATE
 
 Durante a ESCRITA do trabalho, não é preciso fazer nada — deixe a
-linha comentada como está no exemplo-tcc.tex:
+linha comentada como está no main.tex:
 
 %\fichacatalografica
 
@@ -35,7 +35,7 @@ catalográfica...".
 
 Na VERSÃO FINAL, quando receber o PDF da Biblioteca:
 
-1) Salve o arquivo (ex.: ficha.pdf) na mesma pasta do exemplo-tcc.tex;
+1) Salve o arquivo (ex.: ficha.pdf) na mesma pasta do main.tex;
 
 2) Troque a linha \fichacatalografica por:
 

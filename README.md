@@ -28,10 +28,17 @@ O objetivo é facilitar a escrita, padronização e formatação de documentos a
 
 Os arquivos abaixo são **modelos completos e funcionais**, prontos para adaptação conforme o tipo de trabalho acadêmico.
 
+| Modelo | LaTeX | Word |
+|---|---|---|
+| TCC | `tcc/main.tex` | `tcc/template-tcc.docx` |
+| Memorial descritivo | `memorial/memorial-aproveitamento.tex` | `memorial/memorial-aproveitamento.docx` |
+
+Os dois modelos LaTeX usam a classe `texifsap.cls` e o estilo `abnt.bst`, na raiz do projeto. As referências ficam em `bibliografia.bib` (TCC) e `memorial/bibliografia-memorial.bib` (memorial).
+
 ### 🎓 Modelos de TCC
 
-- **`exemplo-tcc.tex`** – Trabalho de Conclusão de Curso em LaTeX  
-- **`exemplo-tcc.docx`** – Trabalho de Conclusão de Curso em Microsoft Word  
+- **`main.tex`** – Trabalho de Conclusão de Curso em LaTeX (o documento principal, que o sistema LaTeX do Curso abre automaticamente)  
+- **`template-tcc.docx`** – Trabalho de Conclusão de Curso em Microsoft Word  
 
 ### 📝 Memorial descritivo (aproveitamento do TCC)
 
@@ -49,7 +56,7 @@ As orientações do que um bom memorial deve conter estão nos comentários do m
 
 O TCC deve ser um **documento acessível**, que possa ser lido por pessoas com deficiência, inclusive por quem usa leitores de tela (Lei nº 13.146/2015 – Lei Brasileira de Inclusão; Política de Inclusão e Acessibilidade do IFSul). O memorial descritivo não precisa atender a essas exigências (o modelo dele gera o PDF marcado automaticamente, sem esforço extra). Os modelos já trazem exemplos e orientações:
 
-- **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `exemplo-tcc.tex`); se faltar, a compilação avisa "FIGURA SEM TEXTO ALTERNATIVO"; no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
+- **Texto alternativo em todas as figuras**: descrição do que a imagem mostra e do que ela significa, lida pelo leitor de tela no lugar da imagem. No LaTeX, use a chave `alt` do `\includegraphics` (exemplo na Metodologia do `main.tex`); se faltar, a compilação avisa "FIGURA SEM TEXTO ALTERNATIVO"; no Word, clique com o botão direito na imagem > *Exibir Texto Alt*.
 - **Texto é texto**: nada de código, tabelas, quadros, fórmulas ou textos inseridos como imagem. Fórmulas com `equation` (LaTeX) ou *Inserir > Equação* (Word); código com o ambiente `Verbatim` do pacote `fancyvrb` (os pacotes `listings` e `minted` ainda não funcionam com o PDF acessível). Há exemplos de fórmula e de código na Metodologia do modelo.
 - **Tabelas e quadros com linha de cabeçalho**, sem mesclagens desnecessárias. No LaTeX, a classe marca a primeira linha como cabeçalho no PDF; para outro caso, use `\linhasdecabecalho{...}`.
 - **Figuras em PDF feitas em outros programas sem fontes "quebradas"**: veja [abaixo](#figuras-em-pdf-feitas-em-outros-programas) como verificar e corrigir.
@@ -173,7 +180,7 @@ O Curso disponibiliza um sistema de escrita em LaTeX no navegador, sem necessida
 1. Baixe o arquivo `.zip` deste repositório: no GitHub, clique em **Code → Download ZIP** (ou use o link direto [master.zip](https://github.com/ss-cstads/tcc/archive/refs/heads/master.zip)).
 2. Já logado no sistema, clique em **Novo projeto → Projeto existente (.zip)**.
 3. Selecione o arquivo `.zip` baixado para importá-lo como projeto.
-4. Abra o arquivo do seu trabalho — `tcc/exemplo-tcc.tex` (TCC) ou `memorial/memorial-aproveitamento.tex` (memorial descritivo) — e comece a editar.
+4. O sistema abre o TCC (`tcc/main.tex`) como documento principal. Para trabalhar no memorial descritivo, abra o *Menu* do projeto e, em *Documento principal*, escolha `memorial/memorial-aproveitamento.tex`. Comece a editar.
 
 ### Outras formas de compilar
 

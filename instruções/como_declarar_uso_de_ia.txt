@@ -55,12 +55,65 @@ apoiada pelo CNPq. Pela Portaria nº 3.004/2026:
        modelos, o que compromete a confidencialidade.
 
 
-ONDE E COMO ESCREVER
+ONDE E COMO ESCREVER (TCC)
 
-No exemplo-tcc.tex, a declaração fica na seção "Declaração sobre uso de
-Inteligência Artificial", ao final do capítulo de conclusões; no
-memorial, na seção de mesmo nome, nas considerações finais. Use um
-parágrafo nos seguintes moldes:
+No TCC, a declaração é um APÊNDICE OBRIGATÓRIO, citado na Metodologia. O
+modelo (tcc/main.tex e tcc/template-tcc.docx) traz duas versões:
+
+  APÊNDICE A – Declaração de uso de inteligência artificial
+  APÊNDICE B – Declaração de não uso de inteligência artificial
+
+MANTENHA APENAS UMA DELAS e apague a outra: a que ficar será o APÊNDICE A
+(no LaTeX, ela deve ter o rótulo \label{apx:ia}, usado na citação da
+Metodologia).
+
+Atenção: corretores, revisores e tradutores com IA generativa (ex.:
+Copilot no Word, Gemini, Grammarly, tradutores automáticos) e assistentes
+de código contam como USO de IA. O corretor ortográfico tradicional do
+editor de texto não conta.
+
+Estrutura da declaração de USO (preencha todas as seções):
+
+  1. Ferramentas de inteligência artificial generativa: um quadro com uma
+     linha para cada uso: ferramenta e versão, período, fase do trabalho,
+     finalidade específica e onde foi empregada (capítulo, seção, código).
+     Seja específico: "revisão gramatical do Capítulo 2", e não "auxílio
+     na escrita".
+  2. Inteligência artificial preditiva (treinamento de modelos): técnica
+     ou modelo, biblioteca e versão, capítulo ou seção da Metodologia em
+     que estão descritos e quem realizou o treinamento; ou "Não se aplica".
+     Não repita os detalhes do método (dados, divisão treino/teste,
+     parâmetros, métricas), que ficam na Metodologia. Exemplo: "Foram
+     treinados dois modelos de classificação, uma árvore de decisão e uma
+     rede neural do tipo perceptron multicamadas, com a biblioteca
+     scikit-learn, versão 1.6, conforme descrito no Capítulo 4. O
+     treinamento, a escolha dos parâmetros e a avaliação dos modelos foram
+     realizados pelo autor, sem uso de IA generativa."
+  3. Verificação do conteúdo: como você conferiu o que a IA produziu
+     (referências nas fontes originais, código executado e testado etc.).
+  4. Dados pessoais e informações sigilosas: que nada disso foi inserido
+     nas ferramentas (ou como foi anonimizado) e o tipo de conta usado.
+  5. Registro das instruções (prompts) utilizadas: OBRIGATÓRIO sempre que
+     a IA foi usada para algo além do tratamento puramente textual
+     (revisão gramatical, ortográfica e de estilo, e tradução), por
+     exemplo: geração ou correção de código, análise de dados,
+     levantamento bibliográfico, sumarização de textos, estruturação de
+     tabelas ou do trabalho. Registre as instruções principais de cada um
+     desses usos, como foram digitadas, e guarde o histórico das conversas:
+     a banca pode solicitá-lo.
+  6. Declaração de responsabilidade: sempre presente. Não é preciso local,
+     data, nome nem assinatura, que já constam no próprio trabalho. Em
+     dupla, use "Declaramos ... assumimos".
+
+A declaração de NÃO USO traz a declaração expressa de que nenhuma
+ferramenta de IA foi usada em nenhuma fase do trabalho, seguida da
+declaração de responsabilidade.
+
+No memorial, por enquanto, a declaração fica na seção "Declaração sobre
+uso de Inteligência Artificial", nas considerações finais, em um parágrafo
+nos moldes do exemplo abaixo.
+
+Exemplo de parágrafo (memorial):
 
 Na elaboração deste trabalho, utilizou-se a ferramenta de inteligência
 artificial generativa [NOME E VERSÃO, ex.: ChatGPT, modelo GPT-5, da
@@ -77,14 +130,8 @@ fontes originais; o autor assume integral responsabilidade pelo texto
 final, pela exatidão das informações e pela autoria intelectual do
 trabalho.
 
-Se o trabalho treinou modelos de IA preditiva, acrescente, por exemplo:
-
-Foram treinados modelos de aprendizado de máquina [TIPO, ex.: árvore de
-decisão e rede neural], com [BIBLIOTECA E VERSÃO, ex.: scikit-learn 1.6],
-a partir de [DADOS], conforme descrito na Seção [N] da Metodologia.
-
 Caso nenhuma ferramenta tenha sido utilizada, declare-o expressamente.
 
-(Modelo de parágrafo adaptado do repositório texufpel da UFPel e
-atualizado conforme a Portaria CNPq nº 3.004, de 16 de novembro de 2026,
-publicada no Diário Oficial da União de 18 de novembro de 2026.)
+(Estrutura atualizada conforme a Portaria CNPq nº 3.004, de 16 de novembro
+de 2026, publicada no Diário Oficial da União de 18 de novembro de 2026.
+Parágrafo de exemplo adaptado do repositório texufpel da UFPel.)

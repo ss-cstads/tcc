@@ -11,7 +11,7 @@ Duas coisas:
 
 Estrutura do template (importante para a configuração):
    raiz/            -> texifsap.cls, abnt.bst, bibliografia.bib, Makefile
-   raiz/tcc/        -> exemplo-tcc.tex  (o arquivo que você edita)
+   raiz/tcc/        -> main.tex  (o arquivo que você edita)
    raiz/imagens/    -> figuras
 O .tex fica numa subpasta e a classe/bibliografia ficam na raiz — por
 isso existe um passo de configuração específico em cada sistema.
@@ -54,7 +54,7 @@ de que faltou repetir a sequência.
                   apêndices com referências próprias)
    make clean    (apaga os arquivos temporários da compilação)
 
-   O PDF sai em tcc/exemplo-tcc.pdf.
+   O PDF sai em tcc/main.pdf.
 
 3) Se preferir compilar de dentro do TeXstudio no Linux, aplique a
    mesma configuração de comandos descrita para o Windows abaixo,
@@ -86,7 +86,7 @@ de que faltou repetir a sequência.
    (acrescentamos apenas o "--include-directory=.." aos comandos
    padrão; ele diz "procure também na pasta de cima")
 
-4) Abra o tcc/exemplo-tcc.tex no TeXstudio e compile:
+4) Abra o tcc/main.tex no TeXstudio e compile:
    - F5 (Compilar e visualizar) -> primeira passada
    - F8 (Bibliografia)          -> roda o bibtex
    - F5 duas vezes              -> encaixa citações e sumário
@@ -121,7 +121,7 @@ ALTERNATIVA SEM INSTALAR NADA
 O template também compila no Overleaf (overleaf.com, gratuito): crie
 um projeto novo, envie TODOS os arquivos e pastas do template
 preservando a estrutura, mova texifsap.cls, abnt.bst e bibliografia.bib
-para a MESMA pasta do exemplo-tcc.tex (no Overleaf é mais simples
-deixar tudo junto), defina exemplo-tcc.tex como documento principal e
+para a MESMA pasta do main.tex (no Overleaf é mais simples
+deixar tudo junto), defina main.tex como documento principal e
 compile — o Overleaf executa a sequência completa sozinho, inclusive o
 bibtex dos apêndices.

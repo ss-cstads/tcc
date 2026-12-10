@@ -46,7 +46,7 @@ PASSO A PASSO
 
    - \def\svgwidth{...} controla a largura (0.7\textwidth = 70% da
      largura do texto). Ajuste conforme a necessidade.
-   - O preâmbulo do exemplo-tcc.tex já tem \graphicspath{{imagens/}},
+   - O preâmbulo do main.tex já tem \graphicspath{{imagens/}},
      necessário para o .pdf_tex encontrar o PDF correspondente.
 
 AJUSTANDO O TAMANHO DOS TEXTOS DA FIGURA

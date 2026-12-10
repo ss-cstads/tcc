@@ -568,7 +568,7 @@ Versão: \currversion^^J
 \@aftertocfalse
 \renewcommand{\tableofcontents}{%
         \chapter*{\contentsname}
-        % sumario em espaco simples, como no guia exemplo-tcc.docx
+        % sumario em espaco simples, como no guia template-tcc.docx
         {\singlespacing\@starttoc{toc}}\@aftertoctrue%
 }
 

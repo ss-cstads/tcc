@@ -13,7 +13,7 @@
 *.synctex.gz
 *.fdb_latexmk
 *.fls
-# (o PDF de exemplo tcc/exemplo-tcc.pdf É versionado no repositório)
+# (o PDF de exemplo tcc/main.pdf É versionado no repositório)
 
 # Auxiliares do bibunits (referências locais de apêndices)
 bu.aux

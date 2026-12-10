@@ -1,5 +1,9 @@
 COMO TORNAR O TCC ACESSÍVEL
 
+Arquivos do modelo do TCC: tcc/main.tex (LaTeX) e tcc/template-tcc.docx
+(Word). Os exemplos citados abaixo ("na Metodologia do modelo" etc.) estão
+nesses arquivos.
+
 O trabalho deve poder ser lido por pessoas com deficiência, inclusive por
 quem usa leitores de tela (programas que leem o conteúdo em voz alta), como
 prevê a Lei nº 13.146/2015 (Lei Brasileira de Inclusão) e a Política de
@@ -172,7 +176,7 @@ assinados digitalmente já têm texto) a uma foto ou digitalização.
       * Aviso "Caracteres em branco repetidos": não use vários espaços para
         alinhar ou recuar texto. Em trechos de código, faça o recuo com a
         tecla Tab (uma tabulação por nível).
-  - LibreOffice Writer (quem usa Linux, abrindo o .docx do modelo): use
+  - LibreOffice Writer (quem usa Linux, abrindo o tcc/template-tcc.docx): use
     Ferramentas > Verificar acessibilidade. Cada EQUAÇÃO precisa de uma
     descrição (o Word não exige): botão direito na equação > Descrição…,
     e descreva a fórmula em palavras. Para o PDF: Arquivo > Exportar como >
