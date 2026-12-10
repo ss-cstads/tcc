@@ -181,6 +181,12 @@ assinados digitalmente já têm texto) a uma foto ou digitalização.
     Nos testes do modelo, é o único caminho a partir do .docx que gera um
     PDF conforme ao PDF/UA (validado com o veraPDF), desde que cada
     equação tenha a sua descrição.
+    Atenção ao sumário e às listas: os links do modelo têm uma dica de
+    tela ("Ir para..."), que vira a descrição do link no PDF. Ao atualizar
+    o sumário ou as listas no WORD, os links perdem essa dica. Por isso,
+    se for gerar o PDF pelo LibreOffice, atualize tudo no próprio
+    LibreOffice antes de exportar (Ferramentas > Atualizar > Atualizar
+    tudo): assim os links ganham a descrição automaticamente.
   - LaTeX: os modelos já geram PDF marcado (PDF/UA-2) automaticamente,
     graças à linha \DocumentMetadata{...} no início do .tex — NÃO a remova.
     A classe texifsap foi adaptada para que o PDF marcado tenha exatamente
